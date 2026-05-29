@@ -1,5 +1,5 @@
 -- If there are too many husks, regular respawning gets disabled
-DD.eventQuarantine = DD.class(DD.eventBase, nil, {
+DD.eventQuarantine = DD.class(DD.eventSecretAntag, nil, {
 	paramType = {},
 	clientKeys = {},
 	public = true,
@@ -55,9 +55,13 @@ DD.eventQuarantine = DD.class(DD.eventBase, nil, {
 		if (DD.thinkCounter % 30 ~= 0) or (not Game.RoundStarted) then return end
 		local timesPerSecond = 2
 		
+		self.updateCharacterList()
+		
+		-- inform husks about nearest target location every minute
+		self.informKillerTargetLocationCountdown(self.husks, self.humans, timesPerSecond)
+		
 		self.timer = self.timer - 1 / timesPerSecond
 		if self.timer < 0 then
-			self.updateCharacterList()
 			if (#self.humans > #self.husks) or (#self.husks == 0) or (self.timer < -60 * 10) then
 				self.finish()
 			end

@@ -349,6 +349,17 @@
 	</Effect>
     <icon texture="%ModDir%/Misc/Icons.png" sourcerect="256,128,128,128" color="114,10,193,255" origin="0,0"/>
   </Affliction>
+  
+  <!-- doom effect, play a sound effect -->
+  <Affliction name="Doom FX" identifier="doomfx" description="" type="fx" limbspecific="false" indicatorlimb="Head" activationthreshold="0.0" showiconthreshold="999" maxstrength="10">
+    <Effect minstrength="0" maxstrength="10" strengthchange="-10.0" >
+      <StatusEffect target="Character">
+        <Conditional IsLocalPlayer="True"/>
+        <Sound file="%ModDir%/Sounds/doom.ogg" loop="false" volume="20.0" range="40000" />
+      </StatusEffect>
+	</Effect>
+    <icon texture="%ModDir%/Misc/Icons.png" sourcerect="256,128,128,128" color="114,10,193,255" origin="0,0"/>
+  </Affliction>
 
   <!-- serial killer effect, play a sound effect -->
   <Affliction name="Killer FX" identifier="killerfx" description="" type="fx" targets="human" limbspecific="false" indicatorlimb="Head" activationthreshold="0.0" showiconthreshold="999" maxstrength="10">
@@ -853,6 +864,42 @@
       <StatValue stattype="MeleeAttackMultiplier" value="3.0" />
     </Effect>
     <Icon texture="Content/UI/CommandUIAtlas.png" sheetindex="0,2" sheetelementsize="128,128"/>
+  </Affliction>
+  <Affliction
+    name="Apotheosis"
+    identifier="apotheosis"
+	description="You have ascended to godhood."
+    type="talentbuff"
+    isbuff="true"
+    limbspecific="false" indicatorlimb="Head"
+    maxstrength="1"
+    showiconthreshold="0"
+    showicontoothersthreshold="999"
+    showinhealthscannerthreshold="999"
+    treatmentthreshold="1000"
+    iconcolors="55,255,55"
+    MedicalSkillGain="0.005">
+    <Effect strengthchange="0"
+	  minspeedmultiplier="1"
+	  maxspeedmultiplier="1.15"
+	  resistancefor="damage,bleeding,bloodloss,stun,burn"
+	  minresistance="0.5"
+	  maxresistance="0.5">
+      <StatusEffect target="Character">
+        <ReduceAffliction type="stun" strength="1"/>
+        <ReduceAffliction type="damage" strength="4"/>
+        <ReduceAffliction type="poison" strength="4"/>
+        <ReduceAffliction type="infection" strength="4"/>
+        <ReduceAffliction identifier="drunk" strength="4"/>
+        <ReduceAffliction identifier="bacterialgangrene" strength="4"/>
+        <ReduceAffliction identifier="bloodloss" strength="4"/>
+        <ReduceAffliction identifier="bleeding" strength="4"/>
+        <ReduceAffliction identifier="oxygenlow" strength="30.0"/>
+        <ReduceAffliction type="burn" strength="4"/>
+      </StatusEffect>
+      <StatValue stattype="MeleeAttackMultiplier" value="3.0" />
+    </Effect>
+    <icon texture="%ModDir%/Misc/Icons.png" sourcerect="256,128,128,128" color="114,10,193,255" origin="0,0"/>
   </Affliction>
   
   <!-- life essence regen -->

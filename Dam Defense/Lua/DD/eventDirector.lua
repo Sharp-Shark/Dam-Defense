@@ -26,6 +26,7 @@ require 'DD/events/terrorist'
 require 'DD/events/spy'
 require 'DD/events/quarantine'
 require 'DD/events/knight'
+require 'DD/events/wizardEvil'
 
 -- Event director table
 DD.eventDirector = {}
@@ -61,6 +62,7 @@ DD.eventDirector.eventPool = {
 	DD.eventTerrorist,
 	DD.eventSpy,
 	DD.eventKnight,
+	DD.eventWizardEvil,
 }
 DD.eventDirector.goodness = 0
 DD.eventDirector.events = {}

@@ -27,6 +27,10 @@ Hook.Add("character.giveJobItems", "DD.onGiveJobItems", function (character)
 		wizard = {
 			[DD.invSlots.head] = {merasmushat = true, merasmushat2 = true},
 		},
+		wizardevil = {
+			[DD.invSlots.head] = {creepymask = true},
+			[DD.invSlots.innerclothes] = {bloodcultistrobes2 = true},
+		},
 		gangster = {
 			[DD.invSlots.head] = {cyanbosshat = true, yellowbosshat = true, magentabosshat = true},
 			[DD.invSlots.innerclothes] = {bossclothes = true},
@@ -57,7 +61,11 @@ Hook.Add("character.giveJobItems", "DD.onGiveJobItems", function (character)
 	end
 	-- Special code for certain jobs
 	if character.JobIdentifier == 'wizard' then
-		DD.giveAfflictionCharacter(character, 'wizard', 1)
+		DD.giveAfflictionCharacter(character, 'wizard', 999)
+	elseif character.JobIdentifier == 'wizardevil' then
+		DD.giveAfflictionCharacter(character, 'apotheosis', 999)
+		DD.giveAfflictionCharacter(character, 'enlightened', 999)
+		DD.giveAfflictionCharacter(character, 'wizard', 999)
 	elseif character.JobIdentifier == 'knight' then
 		DD.giveAfflictionCharacter(character, 'decreasedoxygenconsumption', 999)
 	elseif character.JobIdentifier == 'assistant' then

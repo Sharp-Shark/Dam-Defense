@@ -184,6 +184,10 @@ return {
 	vipEndNoReward = 'The VIP is dead! No one has been rewarded for their death.',
 	-- events/wizard.lua
 	wizardEnd = 'The wizard has been slain!',
+	-- events/wizardevil.lua
+	wizardevilName = 'The Herald of Doom',
+	wizardevilStart = 'The herald of doom has arrived. There is no surviving this.',
+	wizardevilEnd = 'The herald of doom has been slain! Is this a miracle?',
 	-- events/knight.lua
 	knightEnd = 'The knight has been slain!',
 	-- events/chimera.lua

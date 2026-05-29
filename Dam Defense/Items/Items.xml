@@ -2081,7 +2081,7 @@
         <Price storeidentifier="merchantarmory" multiplier="0.9" sold="true" />
         <Price storeidentifier="merchantmine" multiplier="1.25" />
       </Price>
-      <Fabricate suitablefabricators="fabricator" requiredtime="120" requiresrecipe="true">
+      <Fabricate suitablefabricators="fabricator" requiredtime="120" requiresrecipe="false">
         <RequiredSkill identifier="weapons" level="20" />
         <RequiredItem identifier="physicorium" amount="2" />
         <RequiredItem identifier="titaniumaluminiumalloy" amount="2" />
@@ -5227,6 +5227,16 @@
     <Body width="28" height="36" density="20" />
     <Holdable slots="Any,LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect" />
   </Item>
+  <!-- gib spell book -->
+  <Item name="Murderizer Spellbook" identifier="merasmusgibbook" spritecolor="0,155,0,255" inventoryiconcolor="0,155,0,255" category="Misc" cargocontaineridentifier="metalcrate" allowasextracargo="true" Tags="merasmusitem,merasmusspellbook,smallitem" maxstacksize="1" scale="0.5" impactsoundtag="impact_soft">
+    <Deconstruct time="10">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Items/book.png" sourcerect="33,112,39,56" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Items/book.png" sourcerect="0,112,32,39" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="36" density="20" />
+    <Holdable slots="Any,LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect" />
+  </Item>
   <!-- fireball spell -->
   <Item name="Scrungly" identifier="merasmusfireball" tags="merasmusitem,merasmusspell" category="Misc" scale="0.5" hideinmenus="true">
     <InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="640,768,64,64" origin="0.5,0.5" />
@@ -5342,6 +5352,25 @@
       </Attack>
       <StatusEffect type="OnImpact" targettype="This">
         <ParticleEmitter particle="merasmusstaffspark" particleamount="5" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="1.5" scalemax="1.9" drawontop="true" colormultiplier="255,155,155,180" />
+      </StatusEffect>
+    </Projectile>
+  </Item>
+  <Item name="Murderizer" identifier="merasmusgib" tags="merasmusitem,merasmusspell" category="Misc" scale="0.5" hideinmenus="true">
+    <Sprite texture="%ModDir%/Items/spitroach.png" sourcerect="114,49,42,42" depth="0.6" origin="0.5,0.5" />
+    <Body radius="20" density="15" />
+    <Projectile characterusable="false" hitscan="true" removeonhit="true">
+      <Attack structuredamage="999" itemdamage="999" severlimbsprobability="0" />
+      <!-- gib -->
+      <ParticleEmitter particle="tracermerasmusstaff" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="1,0.75" colormultiplier="0,255,0,180" />
+      <StatusEffect type="OnImpact" target="UseTarget">
+        <Affliction identifier="judgement" strength="999" />
+        <sound file="%ModDir%/Sounds/displacerteleport.ogg" volume="3.0" range="3000" />
+        <ParticleEmitter particle="merasmusstaffspark" particleamount="5" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="1.5" scalemax="1.9" drawontop="true" colormultiplier="0,255,0,180" />
+        <Explosion range="100.0" ballastfloradamage="999" structuredamage="999" itemdamage="999" force="5" severlimbsprobability="0.3" shockwave="false" smoke="false" flash="true" sparks="false" flames="false" underwaterbubble="false" debris="false" />
+      </StatusEffect>
+      <!-- remove -->
+      <StatusEffect type="OnNotContained" target="This">
+        <Remove />
       </StatusEffect>
     </Projectile>
   </Item>
@@ -5864,8 +5893,9 @@
       <sprite name="Creepy Mask Wearable" texture="%ModDir%/Items/headgears.png" limb="Head" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.75" sourcerect="411,0,89,71" origin="0.5,0.6" />
       <StatusEffect type="OnWearing" target="Character" HideFace="true" duration="0.1" stackable="false" />
       <!-- if wearer is not a serial killer -->
-      <StatusEffect type="OnWearing" target="Character">
+      <StatusEffect type="OnWearing" target="Character" conditionalComparison="and">
         <Conditional serialkiller="lt 1" />
+        <Conditional apotheosis="lt 1" />
         <Affliction identifier="timepressure" strength="999" />
       </StatusEffect>
     </Wearable>
@@ -7484,10 +7514,12 @@
       <!-- if wearer is a cultist -->
       <StatusEffect tags="husk" type="OnWearing" target="Character" HideFace="true" duration="0.1" stackable="false" conditionalComparison="or">
         <Conditional enlightened="gte 99" />
+        <Conditional apotheosis="gte 1" />
         <Conditional speciesname="eq humanundead" />
       </StatusEffect>
       <StatusEffect type="OnWearing" target="Character" conditionalComparison="or">
         <Conditional enlightened="gte 99" />
+        <Conditional apotheosis="gte 1" />
         <Conditional speciesname="eq humanundead" />
         <ReduceAffliction identifier="huskstun" strength="10" />
         <ReduceAffliction identifier="huskinfection" strength="10" />
@@ -7512,6 +7544,90 @@
       <!-- if wearer is not a cultist -->
       <StatusEffect type="OnWearing" target="This, Character" NonInteractable="false" conditionalComparison="and">
         <Conditional enlightened="lt 99" />
+        <Conditional apotheosis="lt 1" />
+        <Conditional speciesname="neq humanundead" />
+        <Affliction identifier="burn" strength="0.5" dividebylimbcount="true" />
+      </StatusEffect>
+    </Wearable>
+    <ItemContainer capacity="2">
+      <SlotIcon slotindex="2" texture="%ModDir%/Misc/Icons.png" sourcerect="512,0,64,64" origin="0.5,0.5" />
+      <Containable items="smallitem" excludeditems="merasmusrobes,bloodcultistrobes,lifeessence" />
+      <SubContainer capacity="1">
+        <Containable items="lifeessence" />
+      </SubContainer>
+    </ItemContainer>
+  </Item>
+  <Item name="Herald Robes" identifier="bloodcultistrobes2" inventoryiconcolor="135,185,135,255" category="Equipment,Misc" tags="smallitem,clothing,cultistitem" fireproof="false" cargocontaineridentifier="metalcrate" description="" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="crewcab" />
+    <Price baseprice="150" canbespecial="false" sold="false">
+      <Price storeidentifier="merchanthusk" minavailable="1" maxavailable="4" sold="true">
+        <Reputation faction="huskcult" min="70" />
+      </Price>
+    </Price>
+    <Deconstruct time="10">
+      <Item identifier="organicfiber" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20" amount="1" requiresrecipe="true">
+      <RequiredSkill identifier="helm" level="0" />
+      <Item identifier="organicfiber" />
+    </Fabricate>
+    <InventoryIcon texture="Content/Map/Outposts/Art/FactionItems.png" sourcerect="340,54,62,48" />
+    <Sprite texture="Content/Items/Jobgear/MiscJobGear.png" sourcerect="0,0,125,63" depth="0.6" origin="0.5,0.5" />
+    <Body width="100" height="50" density="30" friction="0.8" restitution="0.01" />
+    <Wearable slots="Any,InnerClothes" variants="1" msg="ItemMsgPickUpSelect">
+      <sprite name="Cultist Torso" texture="%ModDir%/Items/cultist2.png" limb="Torso" hidelimb="false" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+	  <sprite name="Cultist Right Hand" texture="%ModDir%/Items/cultist2.png" limb="RightHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Left Hand" texture="%ModDir%/Items/cultist2.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Right Lower Arm" texture="%ModDir%/Items/cultist2.png" limb="RightArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Left Lower Arm" texture="%ModDir%/Items/cultist2.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Right Upper Arm" texture="%ModDir%/Items/cultist2.png" limb="RightForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Left Upper Arm" texture="%ModDir%/Items/cultist2.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Waist" texture="%ModDir%/Items/cultist2.png" limb="Waist" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Right Thigh" texture="%ModDir%/Items/cultist2.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Left Thigh" texture="%ModDir%/Items/cultist2.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Right Leg" texture="%ModDir%/Items/cultist2.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Left Leg" texture="%ModDir%/Items/cultist2.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Left Shoe" texture="%ModDir%/Items/cultist2.png" limb="LeftFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Right Shoe" texture="%ModDir%/Items/cultist2.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite name="Cultist Head" texture="%ModDir%/Items/cultist2.png" limb="Head" hidelimb="true" inheritlimbdepth="true" sourcerect="512,12,122,130" inherittexturescale="true" origin="0.525,0.68" inheritscale="true" hideotherwearables="true" hidewearablesoftype="Hair,moustache,beard,head" />
+      <!-- armor -->
+      <damagemodifier afflictiontypes="bleeding,damage,stun" armorsector="0.0,360.0" damagemultiplier="0.65" damagesound="LimbArmor" deflectprojectiles="true" />
+      <!-- if wearer is a cultist -->
+      <StatusEffect tags="husk" type="OnWearing" target="Character" HideFace="true" duration="0.1" stackable="false" conditionalComparison="or">
+        <Conditional enlightened="gte 99" />
+        <Conditional apotheosis="gte 1" />
+        <Conditional speciesname="eq humanundead" />
+      </StatusEffect>
+	  <!--
+      <StatusEffect type="OnWearing" target="Character" conditionalComparison="or">
+        <Conditional enlightened="gte 99" />
+        <Conditional apotheosis="gte 1" />
+        <Conditional speciesname="eq humanundead" />
+        <ReduceAffliction identifier="huskstun" strength="10" />
+        <ReduceAffliction identifier="huskinfection" strength="10" />
+        <ReduceAffliction type="poison" strength="10" />
+        <ReduceAffliction type="infection" strength="10" />
+        <ReduceAffliction type="immunedebuff" strength="10" />
+        <ReduceAffliction type="bleeding" strength="2" />
+        <ReduceAffliction type="damage" strength="1" />
+        <ReduceAffliction type="bloodloss" strength="1" />
+        <ReduceAffliction type="oxygenlow" strength="5" />
+      </StatusEffect>
+      <StatusEffect type="OnWearing" target="This, Character" NonInteractable="true" conditionalComparison="and">
+        <Conditional enlightened="gte 99" />
+        <Conditional speciesname="neq humanundead" />
+        <Conditional stun="gt 0" />
+      </StatusEffect>
+      <StatusEffect type="OnWearing" target="This, Character" NonInteractable="false" conditionalComparison="and">
+        <Conditional enlightened="gte 99" />
+        <Conditional speciesname="neq humanundead" />
+        <Conditional stun="lte 0" />
+      </StatusEffect>
+	  -->
+      <!-- if wearer is not a cultist -->
+      <StatusEffect type="OnWearing" target="This, Character" NonInteractable="false" conditionalComparison="and">
+        <Conditional enlightened="lt 99" />
+        <Conditional apotheosis="lt 1" />
         <Conditional speciesname="neq humanundead" />
         <Affliction identifier="burn" strength="0.5" dividebylimbcount="true" />
       </StatusEffect>

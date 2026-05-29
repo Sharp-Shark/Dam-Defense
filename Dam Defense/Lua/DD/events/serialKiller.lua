@@ -149,7 +149,7 @@ end, {
 			end
 			
 			-- inform killer about nearest target location every minute
-			self.parent.informKillerTargetLocationCountdown({self.parent.killer}, Client.ClientList, timesPerSecond)
+			self.informKillerTargetLocationCountdown({self.wizard}, Client.ClientList, timesPerSecond)
 			
 			-- bloodlust when creepy mask is being worn
 			if DD.isClientCharacterAlive(self.parent.killer) and (self.parent.killer.Character.Inventory.GetItemAt(2) ~= nil) and (self.parent.mask.ID == self.parent.killer.Character.Inventory.GetItemAt(2).ID) then

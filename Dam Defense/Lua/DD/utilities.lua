@@ -126,6 +126,7 @@ DD.antagExemptJobs = {
 	jet = true,
 	mercsevil = true,
 	wizard = true,
+	wizardevil = true,
 	gangster = true,
 	goon = true,
 	spy = true,
@@ -137,6 +138,7 @@ DD.antagNonTargetJobs = {
 	jet = true,
 	mercsevil = true,
 	wizard = true,
+	wizardevil = true,
 	gangster = true,
 	goon = true,
 	spy = true,
@@ -1163,7 +1165,7 @@ end
 -- Murderize
 DD.gibCharacter = function (character, damage)
 	DD.expectTypes('gibCharacter', {character, damage}, {'userdata', 'boolean'})
-	if damage then DD.giveAfflictionCharacter(character, 'internaldamage', 999) end
+	if damage then DD.giveAfflictionCharacter(character, 'internaldamage', 9999) end
 	for joint in character.AnimController.LimbJoints do
 		if (not joint.IsSevered) and joint.CanBeSevered then
 			Timer.NextFrame(function ()
@@ -1195,7 +1197,7 @@ end
 DD.beheadCharacter = function (character, damage)
 	DD.expectTypes('beheadCharacter', {character, damage}, {'userdata', 'boolean'})
 	local limb = character.AnimController.GetLimb(LimbType.Head, true, false, false)
-	if damage then DD.giveAfflictionCharacter(character, 'internaldamage', 999, limb) end
+	if damage then DD.giveAfflictionCharacter(character, 'internaldamage', 9999, limb) end
 	if limb == nil then return end
 	DD.severLimb(limb)
 end

@@ -715,7 +715,7 @@ Hook.Add("DD.staff.update", "DD.staff.update", function(effect, deltaTime, item,
 end)
 -- Wizard death
 DD.characterDeathFunctions.wizardDeath = function (character)
-	if character.JobIdentifier ~= 'wizard' then return end
+	if (character.JobIdentifier ~= 'wizard') and (character.JobIdentifier ~= 'wizardevil') then return end
 	Entity.Spawner.AddItemToSpawnQueue(ItemPrefab.GetItemPrefab('wizardfx'), character.WorldPosition, nil, nil, function (spawnedItem) end)
 	Timer.Wait(function ()
 		Entity.Spawner.AddEntityToRemoveQueue(character)
@@ -1109,10 +1109,31 @@ Hook.Add("DD.meth.use", "DD.meth.use", function(effect, deltaTime, item, targets
 	end
 end)
 
+-- brain extractor
+-- private void ProcessItem(Item targetItem, IEnumerable<Item> inputItems, List<DeconstructItem> validDeconstructItems, bool allowRemove = true)
+Hook.Patch("Barotrauma.Items.Components.Deconstructor", "ProcessItem", function(instance, ptable)
+    local machine = instance.Item
+	if machine.Prefab.Identifier ~= 'brainextractor' then return end
+	local item = ptable['targetItem']
+	if item.Prefab.Identifier ~= 'unidentifiedbiologicalmaterial' then return end
+	local component = item.GetComponentString('LinkedControllerCharacterComponent')
+	if component == nil then return end
+	local character = component.Character
+	if (character == nil) or character.Removed then return end
+	
+	Entity.Spawner.AddItemToRemoveQueue(item);
+	Entity.Spawner.AddEntityToRemoveQueue(character);
+	Entity.Spawner.AddItemToSpawnQueue(ItemPrefab.GetItemPrefab('lifeessence'), machine.GetComponentString('Deconstructor').OutputContainer.Inventory, nil, nil, function (spawnedItem) end)
+	
+	ptable.PreventExecution = true
+end)
+
 -- blood cult enlightened
 Hook.Add("DD.enlightened.givetalent", "DD.enlightened.givetalent", function(effect, deltaTime, item, targets, worldPosition)
     local character = targets[1]
 	if (character == nil) or (character.Removed) then return end
+	
+	if character.JobIdentifier == 'wizardevil' then return end
 	
 	-- talent
 	if character.HasTalent('enlightenedmind') then return end
@@ -1238,6 +1259,7 @@ end)
 -- When a cultist dies, he will come back as a zombie
 DD.characterDeathFunctions.cultistDeath = function (character)
 	if character.SpeciesName ~= 'human' then return end
+	if character.JobIdentifier == 'wizardevil' then return end
 	if character.CharacterHealth.GetAfflictionStrengthByIdentifier('timepressure', true) >= 59 then return end
 	if character.CharacterHealth.GetAfflictionStrengthByIdentifier('enlightened', true) < 99 then return end
 	if (character.Inventory.GetItemAt(DD.invSlots.innerclothing) == nil) or (tostring(character.Inventory.GetItemAt(DD.invSlots.innerclothing).Prefab.Identifier.Value) ~= 'bloodcultistrobes') then return end
@@ -1556,6 +1578,7 @@ Hook.Add("DD.timepressure.gib", "DD.timepressure.gib", function(effect, deltaTim
 	
 	-- murderized
 	DD.gibCharacter(character, true)
+	DD.giveAfflictionCharacter(character, 'cardiacarrest', 999)
 end)
 Hook.Add("DD.timepressure.goatify", "DD.timepressure.goatify", function(effect, deltaTime, item, targets, worldPosition)
     local character = targets[1]

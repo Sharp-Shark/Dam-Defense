@@ -91,6 +91,9 @@
   <!-- Wizard Job -->
   <jobname.wizard>Wizard</jobname.wizard>
   <jobdescription.wizard>A master at casting spells, your main objective is to cause chaos and mayhem using magic. You are free to be good or evil.</jobdescription.wizard>
+  <!-- Wizard Evil Job -->
+  <jobname.wizardevil>Herald of Doom</jobname.wizardevil>
+  <jobdescription.wizardevil>You have reached apotheosis, your main objective is bring upon apocalypse before your time pressure kills you.</jobdescription.wizardevil>
   <!-- Gangster Job -->
   <jobname.gangster>Gangster</jobname.gangster>
   <jobdescription.gangster>The don of a mafia, your main objective is to grow your gang using crystal meth and thus gain power and influence. You are free to be good or evil.</jobdescription.gangster>
@@ -322,6 +325,8 @@
   <entitydescription.merasmusgiftbook>A spellbook that when equipped with a staff can be used to shoot a jolly gift. Merry christmas!</entitydescription.merasmusgiftbook>
   <entityname.merasmusgiftbombbook>Trick Spellbook</entityname.merasmusgiftbombbook>
   <entitydescription.merasmusgiftbombbook>A spellbook that when equipped with a staff can be used to shoot an explosive gift. Pipe bomb, so cool.</entitydescription.merasmusgiftbombbook>
+  <entityname.merasmusgibbook>Sever Spellbook</entityname.merasmusgibbook>
+  <entitydescription.merasmusgibbook>A spellbook that when equipped with a staff can be used to sever a soul from its body. Deadly.</entitydescription.merasmusgibbook>
   <entityname.merasmusgift>Gift Box</entityname.merasmusgift>
   <entitydescription.merasmusgift>A box with a gift inside, waiting to be opened. Merry christmas!</entitydescription.merasmusgift>
   <entityname.merasmusgiftbomb>Gift Box</entityname.merasmusgiftbomb>
@@ -509,6 +514,8 @@
   <!-- Blood Cultist Robes -->
   <entityname.bloodcultistrobes>Blood Cultist Robes</entityname.bloodcultistrobes>
   <entitydescription.bloodcultistrobes>Only craftable by cultists. A simple hooded garment that blood cultists regeneration, immunity to disease and revives them if they die. The robe also serves to conceal their identity whilst letting other fellows cultists recognize them as their own.</entitydescription.bloodcultistrobes>
+  <entityname.bloodcultistrobes2>Herald Robes</entityname.bloodcultistrobes2>
+  <entitydescription.bloodcultistrobes2>A hooded garment worn by the Herald of Doom.</entitydescription.bloodcultistrobes2>
   <!-- Canopic Jar -->
   <entityname.canopicjar>Canopic Jar</entityname.canopicjar>
   <entitydescription.canopicjar>Only craftable by cultists. A vessel for storing and preserving the viscera of the soul for reincarnation. A goat has been sculpted out of the jar's stone head.</entitydescription.canopicjar>
