@@ -4655,7 +4655,12 @@
       <Commonness commonness="0.5" abysscommonness="0" leveltype="thegreatsea" />
       <Commonness commonness="0.5" abysscommonness="0" leveltype="hydrothermalwastes" />
     </LevelResource>
-    <Holdable canBeCombined="true" slots="Any,RightHand,LeftHand" msg="itemmsgpickupselect" handle1="0,0" pickingtime="5.0" attachable="true" reattachable="false" />
+    <Holdable canBeCombined="true" slots="Any,RightHand,LeftHand" msg="itemmsgpickupselect" handle1="0,0" pickingtime="5.0" attachable="true" reattachable="false">
+      <!-- Remove the item when fully used -->
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+	</Holdable>
   </Item>
   <!-- sharpened volcano fragment (Mmmph!) -->
   <Item name="Sharpened Volcano Fragment" identifier="sharpenedvolcanofragment" category="Weapon" Tags="mediumitem,weapon,gunsmith,mountableweapon" scale="0.5" allowasextracargo="true" requireaimtouse="true" impactsoundtag="impact_metal_light">
