@@ -261,7 +261,7 @@
 	  </Item>
       <Item identifier="bluejumpsuit1" equip="true" outfit="true"/>
       <Item identifier="baseballcap" equip="true" />
-      <Item identifier="toolbelt" equip="true"/>
+      <Item identifier="bandolier" equip="true"/>
       <Item identifier="pipegun" >
 		<Item identifier="shotgunshell"/>
 	  </Item>
@@ -333,13 +333,13 @@
       <Item identifier="commonerclothes4" equip="true" outfit="true"/>
       <Item identifier="captainscap2" equip="true" />
       <Item identifier="toolbelt" equip="true"/>
-      <Item identifier="bandolier" equip="true"/>
       <Item identifier="brassknuckle"/>
       <Item identifier="brassknuckle"/>
       <Item identifier="flashlight" >
 		<Item identifier="batterycell"/>
 	  </Item>
       <Item identifier="meth"/>
+      <Item identifier="antidama2"/>
       <Item identifier="cigar"/>
       <Item identifier="disposabledivingmask"/>
       <PreviewSprites dims="120,109">
@@ -1261,9 +1261,7 @@
 		<Item identifier="weldingfueltank"/>
 	  </Item>
       <Item identifier="wrench"/>
-      <Item identifier="flashlight" >
-		<Item identifier="batterycell"/>
-	  </Item>
+      <Item identifier="lantern"/>
       <Item identifier="antidama1"/>
       <Item identifier="antibleeding1"/>
       <Item identifier="antibleeding1"/>
@@ -1279,6 +1277,7 @@
 	  </Item>
       <Item identifier="divingmask" equip="true" />
       <Item identifier="commonerclothes1" equip="true" outfit="true" />
+      <Item identifier="headset" equip="true"/>
       <Item identifier="toolbelt" equip="true">
         <Item identifier="revolverround" />
         <Item identifier="revolverround" />
@@ -1303,9 +1302,7 @@
 		<Item identifier="weldingfueltank"/>
 	  </Item>
       <Item identifier="wrench"/>
-      <Item identifier="flashlight" >
-		<Item identifier="batterycell"/>
-	  </Item>
+      <Item identifier="lantern"/>
       <Item identifier="antidama1"/>
       <Item identifier="antibleeding1"/>
       <Item identifier="antibleeding1"/>

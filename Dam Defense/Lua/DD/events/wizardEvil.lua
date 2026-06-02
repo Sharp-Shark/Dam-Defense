@@ -12,7 +12,7 @@ end, {
 	weight = 1,
 	goodness = -10,
 	minimunDeadPercentage = 0.01,
-	minimunTimeElapsed = 30 * 60,
+	minimunTimeElapsed = 20 * 60,
 	
 	timeToExplode = 5 * 60, -- in seconds
 	informKillerTargetLocationInitialCooldown = 30, -- in seconds

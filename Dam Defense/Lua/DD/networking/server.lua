@@ -16,7 +16,7 @@ local function escapeQuotes (str)
 end
 
 local function discordChatMessage (message, hook)
-	if CLIENT or (not Game.ServerSettings.IsPublic) then return end
+	if CLIENT or (not Game.ServerSettings.IsPublic) or (Game.ServerSettings.HasPassword) then return end
 
 	local discordWebHook = DD.discordWebHook
 	if hook ~= nil then
@@ -29,7 +29,7 @@ local function discordChatMessage (message, hook)
 end
 
 Hook.Add("client.connected", "DD.discordClientConnect", function (connectedClient)
-	if SERVER and Game.ServerSettings.IsPublic then
+	if SERVER and Game.ServerSettings.IsPublic and (not Game.ServerSettings.HasPassword) then
 		local name = connectedClient.Name
 		
 		if DD.stringHas(name, 'http://') or DD.stringHas(name, 'https://') then
@@ -50,7 +50,7 @@ Hook.Add("client.disconnected", "DD.discordClientDisconnect", function (disconne
 	if SERVER then
 		DD.clientsWithLua[disconnectedClient] = nil
 	end
-	if SERVER and Game.ServerSettings.IsPublic then
+	if SERVER and Game.ServerSettings.IsPublic and (not Game.ServerSettings.HasPassword) then
 		local name = disconnectedClient.Name
 		
 		if DD.stringHas(name, 'http://') or DD.stringHas(name, 'https://') then
@@ -67,7 +67,7 @@ Hook.Add("client.disconnected", "DD.discordClientDisconnect", function (disconne
 	end
 end)
 
-if SERVER and Game.ServerSettings.IsPublic then
+if SERVER and Game.ServerSettings.IsPublic and (not Game.ServerSettings.HasPassword) then
 	discordChatMessage('00| Server is up and running!')
 end
 
