@@ -10,7 +10,7 @@ end, {
 	isMainEvent = true,
 	cooldown = 60 * 3,
 	weight = 1,
-	goodness = -10,
+	goodness = -5,
 	minimunDeadPercentage = 0.01,
 	minimunTimeElapsed = 20 * 60,
 	

@@ -389,7 +389,7 @@
       <AiTarget sightrange="5000" />
       <Upgrade gameversion="0.10.0.0" scale="0.5" />
     </Item>
-    <!-- handcuff slows down wearer (25% slower) and degrades over time (lasts ~3 minute) -->
+    <!-- handcuff slows down wearer (25% slower) and degrades over time (lasts ~2 minute) -->
     <Item name="" identifier="handcuffs" category="Equipment" maxstacksize="8" maxstacksizecharacterinventory="1" MaxStackSizeHoldableOrWearableInventory="8" cargocontaineridentifier="metalcrate" tags="smallitem,handlocker" scale="0.5" impactsoundtag="impact_metal_light" equipconfirmationtext="handcuffequipconfirmation">
       <Upgrade gameversion="0.10.0.0" scale="0.5" />
       <PreferredContainer secondary="wreckarmcab,abandonedarmcab,outpostarmcab" amount="1" spawnprobability="0.05" />
@@ -424,7 +424,7 @@
         <StatusEffect type="OnWearing" target="Character" lockhands="true" SpeedMultiplier="0.75" setvalue="true">
           <Affliction identifier="handcuffed" amount="1" />
         </StatusEffect>
-        <StatusEffect type="OnWearing" target="This" Condition="-0.55" />
+        <StatusEffect type="OnWearing" target="This" Condition="-0.83" />
         <StatusEffect type="OnBroken" target="This">
           <Remove />
         </StatusEffect>

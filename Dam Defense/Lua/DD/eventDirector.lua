@@ -98,9 +98,9 @@ DD.eventDirector.debug = function (list)
 end
 
 -- List all ongoing events
-DD.eventDirector.listEvents = function ()
+DD.eventDirector.listEvents = function (silent)
+	local text = ''
 	for key, event in pairs(DD.eventDirector.events) do
-		local text = ''
 		for eventClientKey in event.clientKeys do
 			text = text .. eventClientKey .. ' = '
 			if type(event[eventClientKey]) == 'table' then
@@ -122,9 +122,10 @@ DD.eventDirector.listEvents = function ()
 		end
 		if text ~= '' then text = '{ ' .. string.sub(text, 1, #text - #', ') .. ' }' end
 		text = '[' .. key ..  '] ' .. event.name .. event.seed .. ' ' .. text
-		print(text)
 	end
-	if DD.tableSize(DD.eventDirector.events) <= 0 then print('No events!') end
+	if DD.tableSize(DD.eventDirector.events) <= 0 then text = 'No events!' end
+	if not silent then print(text) end
+	return text
 end
 
 -- Get a list of the events a client is a participant of

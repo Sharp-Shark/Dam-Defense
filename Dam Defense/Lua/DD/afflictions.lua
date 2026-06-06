@@ -39,7 +39,7 @@ necrotic: can corpses spread the disease
 item: item obtained when blood sampler is used on an infected
 --]]
 DD.diseaseData = {
-	flu = {displayName = 'Flu', immune = 2, immuneVisibility = 1, immuneVisibleStrength = 50, spreadChance = 0.5},
+	flu = {displayName = 'Flu', immune = 2, immuneVisibility = 2, immuneVisibleStrength = 50, spreadChance = 0.5},
 	bacterial = {displayName = 'Bacterial', immune = 2, immuneVisibility = 1, immuneVisibleStrength = 50, spreadChance = 0.1, necrotic = true},
 	tb = {displayName = 'Tuberculosis', immune = 1, immuneVisibility = 1, immuneVisibleStrength = 50, spreadChance = 0.2, necrotic = true},
 	anthrax = {displayName = 'Anthrax', immune = 0, immuneVisibility = 2, immuneVisibleStrength = 50, spreadChance = 0.1, necrotic = true},
@@ -502,11 +502,11 @@ DD.thinkFunctions.afflictions = function ()
 			-- Immunu-response
 			if characterInfectionRecognized > 0 then
 				local amount = characterInfectionRecognized / 150
-				DD.giveAfflictionCharacter(character, 'immuneresponse', 2 * amount / 60 * timesPerSecond)
-				DD.giveAfflictionCharacter(character, 'fever', 1 * amount / 60 * timesPerSecond)
+				DD.giveAfflictionCharacter(character, 'immuneresponse', 4 * amount / 60 * timesPerSecond)
+				DD.giveAfflictionCharacter(character, 'fever', 2 * amount / 60 * timesPerSecond)
 			else
 				if character.CharacterHealth.GetAfflictionStrengthByType('infection', true) <= 0 then
-					character.CharacterHealth.ReduceAfflictionOnAllLimbs('immuneresponse', 2 / 60 * timesPerSecond, nil)
+					character.CharacterHealth.ReduceAfflictionOnAllLimbs('immuneresponse', 1 / 60 * timesPerSecond, nil)
 					character.CharacterHealth.ReduceAfflictionOnAllLimbs('fever', 4 / 60 * timesPerSecond, nil)
 				end
 			end

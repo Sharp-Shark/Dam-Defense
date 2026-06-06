@@ -1003,14 +1003,7 @@
     </Fabricate>
     <Fabricate suitablefabricators="medicalfabricator" requiredtime="15" >
       <RequiredSkill identifier="medical" level="40" />
-      <RequiredItem identifier="bacterialsyringe" />
-      <RequiredItem identifier="alienblood" />
-      <RequiredItem identifier="stabilozine" />
-    </Fabricate>
-    <Fabricate suitablefabricators="medicalfabricator" requiredtime="15" >
-      <RequiredSkill identifier="medical" level="40" />
-      <RequiredItem identifier="tbsyringe" />
-      <RequiredItem identifier="alienblood" />
+      <RequiredItem tag="livebacteria" />
       <RequiredItem identifier="stabilozine" />
     </Fabricate>
     <Deconstruct time="10">
@@ -1685,7 +1678,6 @@
       <RequiredSkill identifier="medical" level="40" />
       <RequiredItem identifier="flusyringe" />
       <RequiredItem identifier="alienblood" />
-      <RequiredItem identifier="stabilozine" />
     </Fabricate>
     <Deconstruct time="10">
       <RequiredItem identifier="alienblood" />
@@ -1720,7 +1712,7 @@
   </Item>
   
   <!-- syringe with bacteria -->
-  <Item name="Live Bacteria" identifier="bacterialsyringe" category="Medical" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,medical,syringe" description="" useinhealthinterface="true" scale="0.5" RequireAimToUse="True">
+  <Item name="Live Bacteria" identifier="bacterialsyringe" category="Medical" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,medical,syringe,livebacteria" description="" useinhealthinterface="true" scale="0.5" RequireAimToUse="True">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <PreferredContainer primary="toxcontainer" spawnprobability="0.5" notcampaign="true"/>
     <PreferredContainer primary="wrecktoxcontainer" spawnprobability="0.2" />
@@ -1760,7 +1752,7 @@
   </Item>
   
   <!-- syringe with tuberculosis -->
-  <Item name="Live Tuberculosis" identifier="tbsyringe" category="Medical" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,medical,syringe" description="" useinhealthinterface="true" scale="0.5" RequireAimToUse="True">
+  <Item name="Live Tuberculosis" identifier="tbsyringe" category="Medical" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,medical,syringe,livebacteria" description="" useinhealthinterface="true" scale="0.5" RequireAimToUse="True">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <PreferredContainer primary="toxcontainer" spawnprobability="0.5" notcampaign="true"/>
     <PreferredContainer primary="wrecktoxcontainer" spawnprobability="0.2" />
@@ -1819,11 +1811,9 @@
       <RequiredSkill identifier="medical" level="40" />
       <RequiredItem identifier="tbsyringe" />
       <RequiredItem identifier="alienblood" />
-      <RequiredItem identifier="stabilozine" />
     </Fabricate>
     <Deconstruct time="10">
       <RequiredItem identifier="alienblood" />
-      <RequiredItem identifier="stabilozine" />
     </Deconstruct>
     <InventoryIcon texture="MedicinesInventory.png" sourcerect="224,56,56,56" origin="0.5,0.5" />
     <Sprite texture="Medicines.png" sourcerect="144,69,36,69" depth="0.6" origin="0.5,0.5" />
@@ -1854,7 +1844,7 @@
   </Item>
   
   <!-- syringe with anthrax -->
-  <Item name="Live Anthrax" identifier="anthraxsyringe" category="Medical" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,medical,syringe" description="" useinhealthinterface="true" scale="0.5" RequireAimToUse="True">
+  <Item name="Live Anthrax" identifier="anthraxsyringe" category="Medical" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,medical,syringe,livebacteria" description="" useinhealthinterface="true" scale="0.5" RequireAimToUse="True">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <PreferredContainer primary="toxcontainer" spawnprobability="0.5" notcampaign="true"/>
     <PreferredContainer primary="wrecktoxcontainer" spawnprobability="0.2" />
@@ -1913,11 +1903,9 @@
       <RequiredSkill identifier="medical" level="40" />
       <RequiredItem identifier="anthraxsyringe" />
       <RequiredItem identifier="alienblood" />
-      <RequiredItem identifier="stabilozine" />
     </Fabricate>
     <Deconstruct time="10">
       <RequiredItem identifier="alienblood" />
-      <RequiredItem identifier="stabilozine" />
     </Deconstruct>
     <InventoryIcon texture="MedicinesInventory.png" sourcerect="112,56,56,56" origin="0.5,0.5" />
     <Sprite texture="Medicines.png" sourcerect="72,69,36,69" depth="0.6" origin="0.5,0.5" />

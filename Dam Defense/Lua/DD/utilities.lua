@@ -86,6 +86,9 @@ end
 DD.jobBans = {}
 DD.isClientBannedFromJob = function (client, job)
 	if DD.jobBans[client.AccountId.StringRepresentation] == nil then return false end
+	if type(DD.jobBans[client.AccountId.StringRepresentation][job]) == 'number' then
+		return math.floor(os.time()) <= DD.jobBans[client.AccountId.StringRepresentation][job]
+	end
 	return DD.jobBans[client.AccountId.StringRepresentation][job]
 end
 
@@ -1134,6 +1137,10 @@ DD.messageClient = function (client, text, data)
 	end
 	if data.preset == 'debug' then
 		messageType = 'Console'
+	end
+	if data.preset == 'console' then
+		messageType = 'Console'
+		text = DD.sc .. 'color:white' .. DD.sc .. text .. DD.sc .. 'end' .. DD.sc
 	end
 	
 	if sendAnother then

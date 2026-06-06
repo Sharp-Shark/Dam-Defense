@@ -74,8 +74,8 @@ DD.saving.autoSave = function (keys)
 end
 
 -- Print save file
-DD.saving.debug = function ()
-	DD.tablePrint(json.parse(File.Read(DD.saving.savePath)), nil, 1)
+DD.saving.debug = function (silent)
+	return DD.tablePrint(json.parse(File.Read(DD.saving.savePath)), silent, 1)
 end
 
 -- Does setup. Then loads and updates save file if it exists

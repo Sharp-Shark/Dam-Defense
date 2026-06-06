@@ -197,9 +197,12 @@ return {
 	-- gamemodes/dampwood.lua
 	dampwoodRoundEnd = 'It took {timer} for the darkness to consume all.',
 	-- console commands
-	jobbanNoticeSingular = 'You have been banned from the {jobName} job because: {reason}.',
-	jobbanNoticePlural = 'You have been banned from {jobName} jobs because: {reason}.',
+	jobbanNoticeSingular = 'You have been banned from the {jobName} job for {duration} because: {reason}.',
+	jobbanNoticePlural = 'You have been banned from {jobName} jobs for {duration} because: {reason}.',
+	jobbanForever = 'an indefinite duration',
 	-- misc
+	days = 'days',
+	hours = 'hours',
 	above = 'above',
 	below = 'below',
 	toTheRight = 'to the right',

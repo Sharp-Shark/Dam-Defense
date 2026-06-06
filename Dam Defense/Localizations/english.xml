@@ -129,7 +129,7 @@
   <afflictionname.antibiotics>Antibiotics</afflictionname.antibiotics>
   <afflictiondescription.antibiotics>Antibiotics are circulating in the bloodstream and fending off infections, especially those of a bacterial nature.</afflictiondescription.antibiotics>
   <afflictionname.immuneresponse>Immune-response</afflictionname.immuneresponse>
-  <afflictiondescription.immuneresponse>The body is working hard at fighting an infection.</afflictiondescription.immuneresponse>
+  <afflictiondescription.immuneresponse>High amount of white blood cells and antibodies in the blood. Indicates there is or was an infection.</afflictiondescription.immuneresponse>
   <afflictionname.fever>Fever</afflictionname.fever>
   <afflictiondescription.fever>Fights infections, but too high body temperatures can be counterproductive. Treatable with Stabilozine.</afflictiondescription.fever>
   <!-- Misc Afflictions -->
@@ -274,7 +274,7 @@
   <entitydescription.tbantidote>A concoction of tuberculosis parts and antibodies. Quickly heals any ongoing tuberculosis infection and gives temporary immunity to it aswell.</entitydescription.tbantidote>
   <!-- Live Anthrax -->
   <entityname.anthraxsyringe>Live Anthrax</entityname.anthraxsyringe>
-  <entitydescription.anthraxsyringe>A syringe containing a live sample of anthrax that was taken from someone using a blood sampler. Can be made into Anthrax Antidote in a medical fabricator.</entitydescription.anthraxsyringe>
+  <entitydescription.anthraxsyringe>A syringe containing a live sample of anthrax that was taken from someone using a blood sampler. Can be made into Broad-spectrum Antibiotics or Anthrax Antidote in a medical fabricator.</entitydescription.anthraxsyringe>
   <!-- Anthrax Antidote -->
   <entityname.anthraxantidote>Anthrax Antidote</entityname.anthraxantidote>
   <entitydescription.anthraxantidote>A concoction of anthrax parts and antibodies. Quickly heals any ongoing anthrax infection and gives temporary immunity to it aswell.</entitydescription.anthraxantidote>
