@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Items>
 	<!-- sweet home alabama -->
-	<Item name="Country Boombox" description="" identifier="boombox1" category="Misc" Tags="smallitemitem,instrument" scale="0.5" isshootable="true">
+	<Item name="Country Boombox" description="" identifier="boombox1" category="Misc" Tags="smallitem,instrument" scale="0.5" isshootable="true">
 		<Price baseprice="50">
 			<Price storeidentifier="merchantoutpost" minavailable="1" />
 			<Price storeidentifier="merchantcity" minavailable="1" />
@@ -93,7 +93,7 @@
 		</ItemContainer>
 	</Item>
 	<!-- virtual insanity -->
-	<Item name="Virtual Boombox" description="" identifier="boombox2" variantof="boombox1" category="Misc" Tags="smallitemitem,instrument" scale="0.5" isshootable="true">
+	<Item name="Virtual Boombox" description="" identifier="boombox2" variantof="boombox1" category="Misc" Tags="smallitem,instrument" scale="0.5" isshootable="true">
 		<Sprite texture="%ModDir%/Items/boombox.png" sourcerect="100,0,100,64" depth="0.6" origin="0.5,0.5" />
 		<ItemComponent>
 			<!-- music -->
@@ -105,7 +105,7 @@
 		</ItemComponent>
 	</Item>
 	<!-- enter sandman -->
-	<Item name="Metal Boombox" description="" identifier="boombox3" variantof="boombox1" category="Misc" Tags="smallitemitem,instrument" scale="0.5" isshootable="true">
+	<Item name="Metal Boombox" description="" identifier="boombox3" variantof="boombox1" category="Misc" Tags="smallitem,instrument" scale="0.5" isshootable="true">
         <Deconstruct time="10">
 			<Item identifier="steel" amount="4" />
 			<Item identifier="copper" amount="2" />
@@ -128,7 +128,7 @@
 		</ItemComponent>
 	</Item>
 	<!-- bandit radio -->
-	<Item name="Bandit Boombox" description="" identifier="boombox4" variantof="boombox1" category="Misc" Tags="smallitemitem,instrument" scale="0.5" isshootable="true">
+	<Item name="Bandit Boombox" description="" identifier="boombox4" variantof="boombox1" category="Misc" Tags="smallitem,instrument" scale="0.5" isshootable="true">
         <Deconstruct time="10">
 			<Item identifier="steel" amount="2" />
 			<Item identifier="plastic" amount="2" />
@@ -152,7 +152,7 @@
 		</ItemComponent>
 	</Item>
 	<!-- title3 -->
-	<Item name="Clown Boombox" description="" identifier="boombox5" variantof="boombox1" category="Misc" Tags="smallitemitem,instrument" scale="0.5" isshootable="true">
+	<Item name="Clown Boombox" description="" identifier="boombox5" variantof="boombox1" category="Misc" Tags="smallitem,instrument" scale="0.5" isshootable="true">
         <Deconstruct time="10">
 			<Item identifier="steel" amount="2" />
 			<Item identifier="plastic" amount="2" />
@@ -176,7 +176,7 @@
 		</ItemComponent>
 	</Item>
 	<!-- come out and play -->
-	<Item name="Punk Boombox" description="" identifier="boombox6" variantof="boombox1" category="Misc" Tags="smallitemitem,instrument" scale="0.5" isshootable="true">
+	<Item name="Punk Boombox" description="" identifier="boombox6" variantof="boombox1" category="Misc" Tags="smallitem,instrument" scale="0.5" isshootable="true">
         <Deconstruct time="10">
 			<Item identifier="steel" amount="4" />
 			<Item identifier="copper" amount="2" />
@@ -199,7 +199,7 @@
 		</ItemComponent>
 	</Item>
 	<!-- drunken sailor -->
-	<Item name="Sailor Boombox" description="" identifier="boombox7" variantof="boombox1" category="Misc" Tags="smallitemitem,instrument" scale="0.5" isshootable="true">
+	<Item name="Sailor Boombox" description="" identifier="boombox7" variantof="boombox1" category="Misc" Tags="smallitem,instrument" scale="0.5" isshootable="true">
         <Deconstruct time="10">
 			<Item identifier="steel" amount="2" />
 			<Item identifier="plastic" amount="2" />

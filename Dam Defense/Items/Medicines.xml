@@ -1936,7 +1936,7 @@
   </Item>
   
   <!-- oktoberfest -->
-  <Item name="Heal Gun" identifier="healgun" category="Medical" cargocontaineridentifier="metalcrate" tags="smallautoweapon,mediumitem,weapon,gun,gunsmith,mountableweapon" Scale="0.5" impactsoundtag="impact_metal_light">
+  <Item name="Heal Gun" identifier="healgun" category="Medical" cargocontaineridentifier="metalcrate" tags="smallautoweapon,smallitem,weapon,gun,gunsmith,mountableweapon" Scale="0.5" impactsoundtag="impact_metal_light">
     <Fabricate suitablefabricators="medicalfabricator" requiredtime="60">
       <RequiredSkill identifier="medical" level="40" />
       <RequiredItem identifier="steel" amount="2" />

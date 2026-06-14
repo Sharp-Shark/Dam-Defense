@@ -477,6 +477,61 @@ Hook.Add("DD.idcardprinter.delete", "DD.idcardprinter.delete", function(effect, 
 	end, 1)
 end)
 
+-- update display case
+Hook.Add("DD.displaycase.update", "DD.displaycase.update", function(effect, deltaTime, item, targets, worldPosition)
+	for linked in item.linkedTo do
+		if linked.Prefab.Identifier == 'label' then
+			local component = linked.GetComponentString('ItemLabel')
+			component.Text = tostring(item.Condition)
+			if SERVER then
+				local item = linked
+				local prop = item.GetComponentString('ItemLabel').SerializableProperties[Identifier("Text")]
+				Networking.CreateEntityEvent(item, Item.ChangePropertyEventData(prop, item.GetComponentString('ItemLabel')))
+			end
+		end
+	end
+end)
+
+-- automatically sells an item
+Hook.Add("DD.coinmechanism.sell", "DD.coinmechanism.sell", function(effect, deltaTime, item, targets, worldPosition)
+	local count = 0
+	local coins = {}
+	for coin in item.OwnInventory.AllItems do
+		if (LuaUserData.TypeOf(coin) == 'Barotrauma.Item') and (coin.HasTag('money')) then
+			count = count + 1
+			table.insert(coins, coin)
+		end
+	end
+	if count == 0 then return end
+	
+	local sold = false
+	for linked in item.linkedTo do
+		if linked.HasTag('displaycase') then
+			local price = linked.Condition
+			if count >= price then
+				local product = linked.OwnInventory.GetItemAt(0)
+				if product ~= nil then
+					count = count - price
+					for n = 1, price do
+						local coin = table.remove(coins)
+						--coin.drop(nil, true, true)
+						item.OwnInventory.ForceRemoveFromSlot(coin, 0)
+						linked.OwnInventory.ForceToSlot(coin, 1)
+					end
+					
+					product.drop(nil, true, true)
+					product.SetTransform(item.SimPosition, product.Rotation, true, false)
+					sold = true
+				end
+			end
+		end
+	end
+	
+	if sold then
+		Entity.Spawner.AddItemToSpawnQueue(ItemPrefab.GetItemPrefab('shopfx'), item.WorldPosition, nil, nil, function (spawnedItem) end)
+	end
+end)
+
 -- wifi trigger
 Hook.Add("DD.wifitrigger.use", "DD.wifitrigger.use", function(effect, deltaTime, item, targets, worldPosition)
 	component = item.GetComponentString('WifiComponent').TransmitSignal(Signal('true'), false)
@@ -1884,6 +1939,7 @@ local vote = function (bool, targets)
 		end
 	end
 	if SERVER then DD.messageAllClients(DD.stringLocalize('electionVoteCast'), {preset = 'info'}) end
+	if CLIENT then print('count: ', count) end
 end
 Hook.Add("DD.ballotbox.voteYes", "DD.ballotbox.voteYes", function(effect, deltaTime, item, targets, worldPosition)
 	vote(true, targets)

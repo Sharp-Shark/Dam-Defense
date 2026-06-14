@@ -461,26 +461,67 @@
   </Item>
   
   <!-- display case -->
-  <Item name="Small Display Case" identifier="smalldisplaycase" category="Weapon" tags="weaponholder" canflipx="false" canflipy="false" scale="0.45">
+  <Item name="Small Display Case" identifier="smalldisplaycase" category="Weapon,Misc" tags="displaycase,weaponholder" canflipx="false" canflipy="false" scale="0.45" linkable="true" allowedlinks="coinmechanism,label">
     <Sprite texture="%ModDir%/Items/displaycase.png" depth="0.85" sourcerect="0,322,200,134" origin="0.5,0.5"/>
     <DecorativeSprite texture="%ModDir%/Items/displaycase.png" depth="0.83" sourcerect="0,0,250,188" origin="0.5,0.5" />
-    <ItemContainer hideitems="false" drawinventory="true" capacity="1" AutoInteractWithContained="true" maxstacksize="1" slotsperrow="1" itempos="100,-67" iteminterval="0,0" itemrotation="0" containedspritedepth="0.831" canbeselected="true" msg="ItemMsgInteractSelect">
-      <GuiFrame relativesize="0.2,0.25" anchor="Center" minsize="140,170" maxsize="280,280" style="ItemUI" />
+    <ItemContainer hideitems="false" drawinventory="true" capacity="1" AutoInteractWithContained="false" maxstacksize="1" slotsperrow="2" itempos="100,-67" iteminterval="0,0" itemrotation="0" containedspritedepth="0.831" canbeselected="true" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.3,0.25" anchor="Center" minsize="140,170" maxsize="280,280" style="ItemUI" />
+      <SlotIcon slotindex="1" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SubContainer capacity="1" maxstacksize="50">
+        <Containable tags="realmoney" hide="true" />
+      </SubContainer>
       <RequiredItem items="id_shop" type="Picked" msg="ItemMsgUnauthorizedAccess" ignoreineditor="true" />
-      <Containable items="smallitem" excludeditems="stunbaton,baseballbat,stunbaton,cultistmace,ceremonialsword,trashbag,merasmushat" />
-      <Containable items="stunbaton,baseballbat,cultistmace,ceremonialsword" rotation="30" />
+      <Containable items="smallitem" excludeditems="uzi,saber,canesword,baton,stunbaton,baseballbat,stunbaton,cultistmace,ceremonialsword,trashbag,merasmushat,merasmushat2,revolvercarbine" />
+      <Containable items="bonesaw,uzi,saber,canesword,baton,stunbaton,baseballbat,cultistmace,ceremonialsword" rotation="30" />
       <Containable items="trashbag" rotation="90" />
       <Containable items="merasmushat" rotation="10" />
     </ItemContainer>
+    <CustomInterface canbeselected="true" drawhudwhenequipped="false" msg="ItemMsgInteractSelect" >
+      <GuiFrame relativesize="0.15,0.15" style="ItemUI" anchor="Center" />
+      <RequiredItems items="id_shop" type="Picked" msg="ItemMsgUnauthorizedAccess" ignoreineditor="true" />
+      <IntegerInput text="Price" propertyname="Condition" numbertype="int" min="1" max="50">
+	    <StatusEffect type="OnUse" target="This">
+	      <LuaHook name="DD.displaycase.update" />
+		</StatusEffect>
+	  </IntegerInput>
+    </CustomInterface>
   </Item>
-  <Item name="Medium Display Case" identifier="mediumdisplaycase" category="Weapon" tags="weaponholder" canflipx="false" canflipy="false" scale="0.6">
+  <Item name="Medium Display Case" identifier="mediumdisplaycase" category="Weapon,Misc" tags="displaycase,weaponholder" canflipx="false" canflipy="false" scale="0.6" linkable="true" allowedlinks="coinmechanism,label">
     <Sprite texture="%ModDir%/Items/displaycase.png" depth="0.85" sourcerect="0,188,200,134" origin="0.5,0.5"/>
     <DecorativeSprite texture="%ModDir%/Items/displaycase.png" depth="0.83" sourcerect="0,0,250,188" origin="0.5,0.5" />
-    <ItemContainer hideitems="false" drawinventory="true" capacity="1" AutoInteractWithContained="true" maxstacksize="1" slotsperrow="1" itempos="100,-67" iteminterval="0,0" itemrotation="0" containedspritedepth="0.831" canbeselected="true" msg="ItemMsgInteractSelect">
-      <GuiFrame relativesize="0.2,0.25" anchor="Center" minsize="140,170" maxsize="280,280" style="ItemUI" />
+    <ItemContainer hideitems="false" drawinventory="true" capacity="1" AutoInteractWithContained="false" maxstacksize="1" slotsperrow="2" itempos="100,-67" iteminterval="0,0" itemrotation="0" containedspritedepth="0.831" canbeselected="true" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.3,0.25" anchor="Center" minsize="140,170" maxsize="280,280" style="ItemUI" />
+      <SlotIcon slotindex="1" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SubContainer capacity="1" maxstacksize="50">
+        <Containable tags="realmoney" hide="true" />
+      </SubContainer>
       <RequiredItem items="id_shop" type="Picked" msg="ItemMsgUnauthorizedAccess" ignoreineditor="true" />
-      <Containable items="smallitem,mediumitem" excludeditems="merasmusstaff,whalinggun,nucleargun,cultistpitchfork,riotshield,cultistshield" />
-      <Containable items="cultistshield" rotation="90" />
+      <Containable items="smallitem,mediumitem" excludeditems="merasmusstaff,whalinggun,nucleargun,cultistpitchfork,riotshield,cultistshield,knightarmor,claymore,rifle,hmg,rifle,huntsmanrifle,marksmanrifle,separatistrifle,constablehogshotgun" />
+      <Containable items="claymore,hmg" rotation="30" />
+      <Containable items="rifle,huntsmanrifle,marksmanrifle,separatistrifle,constablehogshotgun" rotation="15" />
+      <Containable items="cultistshield,knightarmor" rotation="90" />
+    </ItemContainer>
+    <CustomInterface canbeselected="true" drawhudwhenequipped="false" msg="ItemMsgInteractSelect" >
+      <GuiFrame relativesize="0.15,0.15" style="ItemUI" anchor="Center" />
+      <RequiredItems items="id_shop" type="Picked" msg="ItemMsgUnauthorizedAccess" ignoreineditor="true" />
+      <IntegerInput text="Price" propertyname="Condition" numbertype="int" min="1" max="50">
+	    <StatusEffect type="OnUse" target="This">
+	      <LuaHook name="DD.displaycase.update" />
+		</StatusEffect>
+	  </IntegerInput>
+    </CustomInterface>
+  </Item>
+  <!-- coin mechanism -->
+  <Item name="Coin Mechanism" identifier="coinmechanism" category="Misc" canflipx="false" canflipy="false" scale="0.5" linkable="true" allowedlinks="displaycase">
+    <Sprite texture="%ModDir%/Items/displaycase.png" depth="0.8" sourcerect="200,188,73,80" origin="0.5,0.5"/>
+    <ItemContainer hideitems="true" drawinventory="true" capacity="1" maxstacksize="50" slotsperrow="1" canbeselected="true" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.2,0.25" anchor="Center" minsize="140,170" maxsize="280,280" style="ItemUI" />
+      <SlotIcon slotindex="0" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <Containable items="realmoney">
+        <StatusEffect type="OnInserted" target="This" >
+		  <LuaHook name="DD.coinmechanism.sell" />
+		</StatusEffect>
+	  </Containable>
     </ItemContainer>
   </Item>
   
@@ -752,8 +793,8 @@
         </StatusEffect>
       </Button>
     </CustomInterface>
-	<ItemContainer hideitems="true" capacity="12" drawinventory="false" canbeselected="false" >
-	  <Containable items="money" />
+	<ItemContainer hideitems="true" capacity="12" maxstacksize="50" drawinventory="false" canbeselected="false" >
+	  <Containable items="realmoney" />
 	</ItemContainer>
     <LightComponent range="125.0" lightcolor="255,200,155,100" powerconsumption="0" IsOn="false" castshadows="false" alphablend="false" pulsefrequency="0.8" pulseamount="1.0" allowingameediting="false" />
   </Item>
@@ -803,6 +844,11 @@
       <sound file="%ModDir%/Sounds/shop.ogg" type="OnActive" range="200.0" loop="true"/>
     </Fabricator>
     <ItemContainer capacity="5" canbeselected="true" hideitems="true" slotsperrow="5" uilabel="" allowuioverlap="true">
+      <SlotIcon slotindex="0" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="3" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="4" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
 	  <Containable items="money" />
 	</ItemContainer>
     <ItemContainer capacity="1" canbeselected="true" hideitems="true" slotsperrow="1" uilabel="" allowuioverlap="true"/>
@@ -817,6 +863,11 @@
       <sound file="%ModDir%/Sounds/shop.ogg" type="OnActive" range="200.0" loop="true"/>
     </Fabricator>
     <ItemContainer capacity="5" canbeselected="true" hideitems="true" slotsperrow="5" uilabel="" allowuioverlap="true">
+      <SlotIcon slotindex="0" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="3" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="4" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
 	  <Containable items="money" />
 	</ItemContainer>
     <ItemContainer capacity="1" canbeselected="true" hideitems="true" slotsperrow="1" uilabel="" allowuioverlap="true"/>
@@ -833,6 +884,11 @@
       <sound file="%ModDir%/Sounds/shop.ogg" type="OnActive" range="200.0" loop="true"/>
     </Fabricator>
     <ItemContainer capacity="5" canbeselected="true" hideitems="true" slotsperrow="5" uilabel="" allowuioverlap="true">
+      <SlotIcon slotindex="0" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="3" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="4" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
 	  <Containable items="money" excludedidentifiers="fakemoney" />
 	</ItemContainer>
     <ItemContainer capacity="1" canbeselected="true" hideitems="true" slotsperrow="1" uilabel="" allowuioverlap="true"/>
@@ -848,6 +904,11 @@
       <sound file="%ModDir%/Sounds/shop.ogg" type="OnActive" range="200.0" loop="true"/>
     </Fabricator>
     <ItemContainer capacity="5" canbeselected="true" hideitems="true" slotsperrow="5" uilabel="" allowuioverlap="true">
+      <SlotIcon slotindex="0" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="3" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="4" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
 	  <Containable items="money" />
 	</ItemContainer>
     <ItemContainer capacity="1" canbeselected="true" hideitems="true" slotsperrow="1" uilabel="" allowuioverlap="true"/>
@@ -862,6 +923,11 @@
       <sound file="%ModDir%/Sounds/shop.ogg" type="OnActive" range="200.0" loop="true"/>
     </Fabricator>
     <ItemContainer capacity="5" canbeselected="true" hideitems="true" slotsperrow="5" uilabel="" allowuioverlap="true">
+      <SlotIcon slotindex="0" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="3" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="4" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
 	  <Containable items="fakemoney" />
 	</ItemContainer>
     <ItemContainer capacity="1" canbeselected="true" hideitems="true" slotsperrow="1" uilabel="" allowuioverlap="true"/>

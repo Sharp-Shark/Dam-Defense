@@ -64,6 +64,18 @@
       </Attack>
     </MeleeWeapon>
     <ItemContainer capacity="12" maxstacksize="50" hideitems="false" keepopenwhenequipped="true" movableframe="true" QuickUseMovesItemsInside="false">
+      <SlotIcon slotindex="0" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="2" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="3" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="4" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="5" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="6" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="7" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="8" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="9" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="10" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="11" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
       <Containable items="money" hide="true" />
     </ItemContainer>
     <aitarget sightrange="1000" soundrange="1000" fadeouttime="2" />
@@ -162,6 +174,8 @@
       <Body width="16" height="12" density="20" />
       <IdCard slots="Card,Any" msg="ItemMsgPickUpSelect" />
       <ItemContainer capacity="2" maxstacksize="50" hideitems="false">
+      <SlotIcon slotindex="0" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="%ModDir%/Misc/Icons.png" sourcerect="512,320,64,64" origin="0.5,0.5" />
         <Containable items="money" hide="true" />
       </ItemContainer>
       <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
@@ -389,7 +403,7 @@
       <AiTarget sightrange="5000" />
       <Upgrade gameversion="0.10.0.0" scale="0.5" />
     </Item>
-    <!-- handcuff slows down wearer (25% slower) and degrades over time (lasts ~2 minute) -->
+    <!-- handcuff slows down wearer (25% slower) and degrades over time (lasts 100 seconds) -->
     <Item name="" identifier="handcuffs" category="Equipment" maxstacksize="8" maxstacksizecharacterinventory="1" MaxStackSizeHoldableOrWearableInventory="8" cargocontaineridentifier="metalcrate" tags="smallitem,handlocker" scale="0.5" impactsoundtag="impact_metal_light" equipconfirmationtext="handcuffequipconfirmation">
       <Upgrade gameversion="0.10.0.0" scale="0.5" />
       <PreferredContainer secondary="wreckarmcab,abandonedarmcab,outpostarmcab" amount="1" spawnprobability="0.05" />
@@ -424,7 +438,7 @@
         <StatusEffect type="OnWearing" target="Character" lockhands="true" SpeedMultiplier="0.75" setvalue="true">
           <Affliction identifier="handcuffed" amount="1" />
         </StatusEffect>
-        <StatusEffect type="OnWearing" target="This" Condition="-0.83" />
+        <StatusEffect type="OnWearing" target="This" Condition="-1" />
         <StatusEffect type="OnBroken" target="This">
           <Remove />
         </StatusEffect>
@@ -4325,7 +4339,7 @@
     <SkillRequirementHint identifier="weapons" level="40" />
   </Item>
   <!-- don't you wanna go home, outsider? -->
-  <Item name="Huntsman's Rifle" identifier="huntsmanrifle" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,pistolitem,gunsmith,mountableweapon" Scale="0.5" impactsoundtag="impact_metal_light">
+  <Item name="Huntsman's Rifle" identifier="huntsmanrifle" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,pistolitem,gunsmith,mountableweapon" Scale="0.5" impactsoundtag="impact_metal_light">
     <Deconstruct time="10">
       <Item identifier="steel" amount="2" />
     </Deconstruct>
@@ -5962,7 +5976,7 @@
     <Sprite texture="Content/Items/Tools/tools.png" sourcerect="314,1,94,74" origin="0.5,0.5" depth="0.6" />
     <Body width="90" height="60" density="20" />
     <Holdable slots="RightHand,LeftHand" controlpose="true" aimpos="60,-30" handle1="0,32" holdangle="90" aimangle="0" msg="ItemMsgPickUpSelect" />
-    <RangedWeapon barrelpos="35,15" spread="0" unskilledspread="2" combatPriority="70" drawhudwhenequipped="true" crosshairscale="0.2" reload="1.2">
+    <RangedWeapon barrelpos="35,15" spread="0" unskilledspread="2" combatPriority="70" drawhudwhenequipped="true" crosshairscale="0.2" reload="1.2" DualWieldReloadTimePenaltyMultiplier="1.5" DualWieldAccuracyPenalty="4">
       <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
       <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
       <Sound file="Content/Items/Weapons/Revolver1.ogg" type="OnUse" range="3000" selectionmode="Random" />
@@ -8489,6 +8503,17 @@
     <Holdable slots="RightHand+LeftHand" holdpos="0,-80" handle1="-30,14" handle2="30,14" aimable="false" msg="ItemMsgPickUpSelect" />
   </Item>
   <!-- special effect -->
+  <Item identifier="shopfx" tags="fx" scale="0.5" hideinmenus="true" HiddenInGame="true" noninteractable="true">
+    <Sprite texture="%ModDir%/Items/foldablechairempty.png" depth="0.54" sourcerect="0,0,1,1" />
+    <ItemComponent>
+      <StatusEffect target="This" type="OnSpawn">
+        <Sound file="%ModDir%/Sounds/shop.ogg" range="500" volume="2.5" />
+      </StatusEffect>
+      <StatusEffect target="This" type="OnSpawn" delay="3">
+        <Remove />
+      </StatusEffect>
+    </ItemComponent>
+  </Item>
   <Item identifier="beheadfx" tags="fx" scale="0.5" hideinmenus="true" HiddenInGame="true" noninteractable="true">
     <Sprite texture="%ModDir%/Items/foldablechairempty.png" depth="0.54" sourcerect="0,0,1,1" />
     <ItemComponent>

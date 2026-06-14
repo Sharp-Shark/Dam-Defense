@@ -27,12 +27,12 @@ local printPrivate = function (client, ...)
 end
 
 -- Debug console dd_test
-local func = function (client, cursorScreenPosition, args)
+local func = function (user, cursorScreenPosition, args)
 	local name = 'nil'
 	if client ~= nil then name = '"' .. client.Name .. '"' end
 	local position = 'nil'
 	if cursorScreenPosition ~= nil then position = '(' .. cursorScreenPosition.X .. ', ' .. cursorScreenPosition.Y .. ')' end
-	printPrivate(client, 'dd_test client:', name, ' position:', position, ' args:', DD.tablePrint(args, true))
+	printPrivate(user, 'dd_test client:', name, ' position:', position, ' args:', DD.tablePrint(args, true))
 end
 if CLIENT and Game.IsMultiplayer then
 	func = function () return end
@@ -52,9 +52,9 @@ end
 registerCommand('test', 'Prints the arguments as table.', func, validArgs, false)
 
 -- Debug console dd_wiki
-local func = function (client, cursorScreenPosition, args)
+local func = function (user, cursorScreenPosition, args)
 	local path = DD.generateWikiHTML()
-	printPrivate(client, 'Wiki was created at ' .. path)
+	printPrivate(user, 'Wiki was created at ' .. path)
 end
 if SERVER then
 	func = function () return end
@@ -62,8 +62,8 @@ end
 registerCommand('wiki', 'Calls the "DD.generateWikiHTML" lua method.', func, nil, false)
 
 -- Debug console dd_save
-local func = function (client, cursorScreenPosition, args)
-	printPrivate(client, DD.saving.save(args))
+local func = function (user, cursorScreenPosition, args)
+	printPrivate(user, DD.saving.save(args))
 end
 if CLIENT and Game.IsMultiplayer then
 	func = function () return end
@@ -81,8 +81,8 @@ end
 registerCommand('save', 'Manually trigger saving of certain key-values. Useful if autosaving is disabled.', func, validArgs, false)
 
 -- Debug console dd_showsave
-local func = function (client, cursorScreenPosition, args)
-	printPrivate(client, DD.saving.debug(true))
+local func = function (user, cursorScreenPosition, args)
+	printPrivate(user, DD.saving.debug(true))
 end
 if CLIENT and Game.IsMultiplayer then
 	func = function () return end
@@ -90,8 +90,8 @@ end
 registerCommand('showsave', 'Prints out the value of keys that are saved. Useful for debugging.', func, nil, false)
 
 -- Debug console dd_saveall
-local func = function (client, cursorScreenPosition, args)
-	printPrivate(client, DD.saving.save())
+local func = function (user, cursorScreenPosition, args)
+	printPrivate(user, DD.saving.save())
 end
 if CLIENT and Game.IsMultiplayer then
 	func = function () return end
@@ -99,12 +99,12 @@ end
 registerCommand('saveall', 'Manually trigger saving of all key-values. Useful if autosaving is disabled.', func, nil, false)
 
 -- Debug console dd_toggledebugmode
-local func = function (client, cursorScreenPosition, args)
+local func = function (user, cursorScreenPosition, args)
 	DD.debugMode = not DD.debugMode
 	if DD.debugMode then
-		printPrivate(client, 'Debug mode enabled.')
+		printPrivate(user, 'Debug mode enabled.')
 	else
-		printPrivate(client, 'Debug mode disabled.')
+		printPrivate(user, 'Debug mode disabled.')
 	end
 	if DD.saving.autoSave then DD.saving.save({'debugMode'}) end
 end
@@ -114,14 +114,14 @@ end
 registerCommand('toggledebugmode', 'Toggles debug mode. Debug mode should only be used for debugging.', func, nil, false)
 
 -- Debug console dd_toggleeventdirector
-local func = function (client, cursorScreenPosition, args)
-	if CLIENT then printPrivate(client, 'Server-side only!') return end
+local func = function (user, cursorScreenPosition, args)
+	if CLIENT then printPrivate(user, 'Server-side only!') return end
 	
 	DD.eventDirector.enabled = not DD.eventDirector.enabled
 	if DD.eventDirector.enabled then
-		printPrivate(client, 'Event director enabled.')
+		printPrivate(user, 'Event director enabled.')
 	else
-		printPrivate(client, 'Event director disabled.')
+		printPrivate(user, 'Event director disabled.')
 	end
 	DD.saving.autoSave({'eventDirector.enabled'})
 end
@@ -131,10 +131,10 @@ end
 registerCommand('toggledirector', 'Toggles the event director. The event director is a system which automatically starts events.', func, nil, false)
 
 -- Debug console dd_listevents
-local func = function (client, cursorScreenPosition, args)
-	if CLIENT then printPrivate(client, 'Server-side only!') return end
+local func = function (user, cursorScreenPosition, args)
+	if CLIENT then printPrivate(user, 'Server-side only!') return end
 	
-	printPrivate(client, DD.eventDirector.listEvents(true))
+	printPrivate(user, DD.eventDirector.listEvents(true))
 end
 if CLIENT and Game.IsMultiplayer then
 	func = function () return end
@@ -142,8 +142,8 @@ end
 registerCommand('listevents', 'Lists all active events.', func, nil, false)
 
 -- Debug console dd_startevent
-local func = function (client, cursorScreenPosition, args)
-	if CLIENT then printPrivate(client, 'Server-side only!') return end
+local func = function (user, cursorScreenPosition, args)
+	if CLIENT then printPrivate(user, 'Server-side only!') return end
 	
 	local eventName = table.remove(args, 1)
 	local eventClass = DD[eventName]
@@ -194,7 +194,7 @@ local func = function (client, cursorScreenPosition, args)
 		DD.eventDirector.mainEvent = event
 	end
 	
-	if event.failed then printPrivate(client, 'Event failed. This usually happens because the conditions necessary for it to occur were not met.') end
+	if event.failed then printPrivate(user, 'Event failed. This usually happens because the conditions necessary for it to occur were not met.') end
 end
 local validArgs = function ()
 	local eventNames = {}
@@ -226,11 +226,11 @@ end
 registerCommand('startevent', 'dd_startevent [eventidentifier]: Manually creates and starts an event with the provided identifier.', func, validArgs, false)
 
 -- Debug console dd_jobBan
-local func = function (client, cursorScreenPosition, args)
-	if CLIENT then printPrivate(client, 'Server-side only!') return end
+local func = function (user, cursorScreenPosition, args)
+	if CLIENT then printPrivate(user, 'Server-side only!') return end
 	
 	if args[1] == nil then
-		printPrivate(client, DD.tablePrint(DD.jobBans, true, 1))
+		printPrivate(user, DD.tablePrint(DD.jobBans, true, 1))
 		return
 	end
 	
@@ -246,19 +246,19 @@ local func = function (client, cursorScreenPosition, args)
 	else
 		local days = tonumber(string.match(duration, '(%d+)[%G]?d')) or 0
 		local hours = tonumber(string.match(duration, '(%d+)[%G]?h')) or 0
-		if days + hours <= 0 then printPrivate(client, 'Invalid duration!') return end
+		if days + hours <= 0 then printPrivate(user, 'Invalid duration!') return end
 		
 		duration = math.floor(os.time()) + (days * 24 + hours) * 60 * 60
 		if days > 0 then durationFormatted = durationFormatted .. tostring(days) .. ' ' .. DD.stringLocalize('days') end
 		if hours > 0 then durationFormatted = durationFormatted .. tostring(hours) .. ' ' .. DD.stringLocalize('hours') end
 	end
 	if reason == nil then reason = '' end
-	if (shadowban == nil) or (shadowban == 'true') then
+	if (shadowban == nil) or (shadowban == 'hide') then
 		shadowban = true
-	elseif (shadowban == 'false') then
+	elseif (shadowban == 'show') then
 		shadowban = false
 	else
-		printPrivate(client, 'Shadowban value can only be "true" or "false".')
+		printPrivate(user, 'Shadowban value can only be "hide" or "show".')
 	end
 	
 	local target
@@ -275,19 +275,19 @@ local func = function (client, cursorScreenPosition, args)
 	
 	-- target oopsie
 	if target == nil then
-		printPrivate(client, 'Could not find specified client.')
+		printPrivate(user, 'Could not find specified client.')
 		
 		local tbl = {}
 		for client in Client.ClientList do
 			tbl[client.SessionId] = client.Name
 		end
-		printPrivate(client, DD.tablePrint(tbl, true, 1))
+		printPrivate(user, DD.tablePrint(tbl, true, 1))
 		return
 	end
 	
 	-- info
 	if args[2] == nil then
-		printPrivate(client, DD.tablePrint(DD.jobBans[target.AccountId.StringRepresentation], true, 1))
+		printPrivate(user, DD.tablePrint(DD.jobBans[target.AccountId.StringRepresentation], true, 1))
 		return
 	end
 	
@@ -304,7 +304,7 @@ local func = function (client, cursorScreenPosition, args)
 	jobSet['staff'] = true
 	-- job oopsie
 	if not jobSet[job] then
-		printPrivate(client, job .. ' is not a valid job.')
+		printPrivate(user, job .. ' is not a valid job.')
 		return
 	end
 	
@@ -374,7 +374,7 @@ local func = function (client, cursorScreenPosition, args)
 	
 	-- debug
 	local text = 'Banned ' .. DD.clientLogName(target) .. ' from ' .. string.rep('the', pluralize and 0 or 1) .. ' ' .. job .. ' job' .. string.rep('s', pluralize and 1 or 0) .. ' for ' .. durationFormatted .. ' because: ' .. reason .. '.'
-	printPrivate(client, text)
+	printPrivate(user, text)
 	Game.Log(text, 10)
 	
 	-- network
@@ -382,7 +382,7 @@ local func = function (client, cursorScreenPosition, args)
 	message.WriteString(json.serialize(DD.jobBans))
 	for client in Client.ClientList do
 		if client.HasPermission(ClientPermissions.ConsoleCommands) then
-			printPrivate(client, DD.tablePrint(DD.jobBans[target.AccountId.StringRepresentation], true, 1))
+			printPrivate(user, DD.tablePrint(DD.jobBans[target.AccountId.StringRepresentation], true, 1))
 			Networking.Send(message, client.Connection)
 		end
 	end
@@ -391,7 +391,7 @@ local func = function (client, cursorScreenPosition, args)
 	DD.saving.autoSave({'jobBans'})
 end
 local validArgs = function ()
-	local tbl = {{}, {}, {'8h', '7d', 'forever'}, {'true', 'false'}, {'', 'no reason specified', 'you were being an idiot', 'an admin felt like it', 'you literally asked for it'}}
+	local tbl = {{}, {}, {'8h', '7d', 'forever'}, {'hide', 'show'}, {'no reason specified', 'teamkilling', 'you were being an idiot', 'you literally asked for it'}}
 	
 	if CLIENT and Game.IsMultiplayer and (not DD.receivedCaptainWhitelist) then
 		local message = Networking.Start("requestUpdateJobBans")
@@ -418,14 +418,14 @@ end
 if CLIENT and Game.IsMultiplayer then
 	func = function () return end
 end
-registerCommand('jobban', 'dd_jobban [name/number] [job] [duration] [shadowban] [reason]: Job bans a client. Specify no arguments to get the full list of job bans.', func, validArgs, false)
+registerCommand('jobban', 'dd_jobban [name/number] [job] [duration] [hide/show] [reason]: Job bans a client. The hide/show argument determines whether it\'ll shadowban (hide: shadowban, show: inform player). Specify no arguments to get the full list of job bans.', func, validArgs, false)
 
 -- Debug console dd_jobUnban
-local func = function (client, cursorScreenPosition, args)
-	if CLIENT then printPrivate(client, 'Server-side only!') return end
+local func = function (user, cursorScreenPosition, args)
+	if CLIENT then printPrivate(user, 'Server-side only!') return end
 	
 	if args[1] == nil then
-		printPrivate(client, DD.tablePrint(DD.jobBans, true, 1))
+		printPrivate(user, DD.tablePrint(DD.jobBans, true, 1))
 		return
 	end
 	
@@ -450,12 +450,12 @@ local func = function (client, cursorScreenPosition, args)
 		end
 	end
 	if accountId == nil then
-		printPrivate(client, 'Could not find specified client.')
+		printPrivate(user, 'Could not find specified client.')
 		local tbl = {}
 		for key, value in pairs(DD.jobBans) do
 			tbl[key] = value.names
 		end
-		printPrivate(client, DD.tablePrint(tbl, true, 1))
+		printPrivate(user, DD.tablePrint(tbl, true, 1))
 		return
 	end
 	
@@ -482,9 +482,9 @@ local func = function (client, cursorScreenPosition, args)
 	-- job oopsie
 	if not jobSet[job] then
 		if job ~= nil then
-			printPrivate(client, 'Client is not banned from ' .. job .. ' job')
+			printPrivate(user, 'Client is not banned from ' .. job .. ' job')
 		end
-		printPrivate(client, DD.tablePrint(DD.jobBans[accountId], true, 1))
+		printPrivate(user, DD.tablePrint(DD.jobBans[accountId], true, 1))
 		return
 	end
 	
@@ -519,13 +519,13 @@ local func = function (client, cursorScreenPosition, args)
 	-- debug
 	if args[2] == 'all' then
 		local text = 'Revoked all job bans and job ban data from ' .. name .. '.'
-		printPrivate(client, text)
+		printPrivate(user, text)
 		Game.Log(text, 10)
 	else
 		local text = 'Revoked ' .. args[2] ..' job ban from ' .. name .. '.'
-		printPrivate(client, text)
+		printPrivate(user, text)
 		Game.Log(text, 10)
-		printPrivate(client, DD.tablePrint(DD.jobBans[accountId], true, 1))
+		printPrivate(user, DD.tablePrint(DD.jobBans[accountId], true, 1))
 	end
 	
 	-- network
@@ -574,14 +574,14 @@ end
 registerCommand('jobunban', 'dd_jobunban [accountId/name] [job]: Unbans a client of a job. Do not specify a job to clear all the job ban data of a client. Specify no arguments to get the full list of job bans.', func, validArgs, false)
 
 -- Debug console dd_judgement
-local func = function (client, cursorScreenPosition, args)
+local func = function (user, cursorScreenPosition, args)
 	local client = DD.findClient('Name', args[1])
 	if client == nil then
-		printPrivate(client, 'Could not find specified client.')
+		printPrivate(user, 'Could not find specified client.')
 		return
 	end
 	if not DD.isClientCharacterAlive(client) then
-		printPrivate(client, 'Specified client is not alive.')
+		printPrivate(user, 'Specified client is not alive.')
 		return
 	end
 	
@@ -602,7 +602,7 @@ end
 registerCommand('judgement', 'dd_judgement [name]: Cast judgement upon a player and smite their character.', func, validArgs, false)
 
 -- Debug console dd_bloodwhisper
-local func = function (client, cursorScreenPosition, args)
+local func = function (user, cursorScreenPosition, args)
 	local text = ''
 	for arg in args do
 		text = text .. arg .. ' '
@@ -615,9 +615,9 @@ local func = function (client, cursorScreenPosition, args)
 		success = true
 	end
 	if success then
-		printPrivate(client, 'Tchernobog hath spoken.')
+		printPrivate(user, 'Tchernobog hath spoken.')
 	else
-		printPrivate(client, 'There is no blood cult.')
+		printPrivate(user, 'There is no blood cult.')
 	end
 end
 if CLIENT and Game.IsMultiplayer then
@@ -626,10 +626,10 @@ end
 registerCommand('bloodwhisper', 'dd_bloodwhisper [message]: Whisper a message to all cultists as Tchernobog.', func, nil, false)
 
 -- Debug console dd_whisper
-local func = function (client, cursorScreenPosition, args)
+local func = function (user, cursorScreenPosition, args)
 	local client = DD.findClient('Name', table.remove(args, 1))
 	if client == nil then
-		printPrivate(client, 'Could not find specified client.')
+		printPrivate(user, 'Could not find specified client.')
 		return
 	end
 	
@@ -639,7 +639,7 @@ local func = function (client, cursorScreenPosition, args)
 	end
 	text = string.sub(text, 1, #text - 1)
 	
-	printPrivate(client, DD.stringReplace('Whispered to {name}.', {name = client.Name}))
+	printPrivate(user, DD.stringReplace('Whispered to {name}.', {name = client.Name}))
 	DD.messageClient(client, text, {preset = 'private', sender = 'ADMIN'})
 end
 if CLIENT and Game.IsMultiplayer then

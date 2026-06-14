@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Credits to Quarmellion2.0 (paslg) -->
 <Items>
-  <Item name="Iron Breastplate" fallbacknameidentifier="bodyarmor" identifier="huntsmanarmor" category="Equipment" tags="smallitem,clothing,huntitem,bodyarmor" scale="0.5" cargocontaineridentifier="metalcrate" description="" impactsoundtag="impact_soft">
+  <Item name="Iron Breastplate" fallbacknameidentifier="bodyarmor" identifier="huntsmanarmor" category="Equipment" tags="mediumitem,clothing,huntitem" scale="0.5" cargocontaineridentifier="metalcrate" description="" impactsoundtag="impact_soft">
     <Deconstruct time="20">
       <Item identifier="organicfiber" amount="1" />
       <Item identifier="iron" amount="4" />
