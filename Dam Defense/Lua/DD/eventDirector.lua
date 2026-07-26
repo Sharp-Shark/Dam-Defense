@@ -48,6 +48,7 @@ DD.eventDirector.eventPool = {
 	DD.eventAirdropSecurity,
 	DD.eventAirdropArtifact,
 	DD.eventMurder,
+	DD.eventArrest,
 	DD.eventArrest1984,
 	DD.eventAfflictionFlu,
 	DD.eventAfflictionTB,
@@ -78,6 +79,15 @@ DD.eventDirector.goodnessBiasGrowth = 1 / 60 / 5  -- per second
 DD.eventDirector.cooldownDecrementInitial = 1 -- per second
 DD.eventDirector.cooldownDecrementGrowth = 1 / 60 / 30 -- per second
 
+DD.eventDirector.eventPoolMap = {}
+for event in DD.eventDirector.eventPool do
+	for key, value in pairs(DD) do
+		if value == event then
+			DD.eventDirector.eventPoolMap[key] = value
+		end
+	end
+end
+
 -- Debug function
 DD.eventDirector.debug = function (list)
 	local list = list
@@ -99,8 +109,9 @@ end
 
 -- List all ongoing events
 DD.eventDirector.listEvents = function (silent)
-	local text = ''
+	local total = ''
 	for key, event in pairs(DD.eventDirector.events) do
+		local text = ''
 		for eventClientKey in event.clientKeys do
 			text = text .. eventClientKey .. ' = '
 			if type(event[eventClientKey]) == 'table' then
@@ -122,10 +133,12 @@ DD.eventDirector.listEvents = function (silent)
 		end
 		if text ~= '' then text = '{ ' .. string.sub(text, 1, #text - #', ') .. ' }' end
 		text = '[' .. key ..  '] ' .. event.name .. event.seed .. ' ' .. text
+		total = total .. text .. '\n'
 	end
-	if DD.tableSize(DD.eventDirector.events) <= 0 then text = 'No events!' end
-	if not silent then print(text) end
-	return text
+	total = string.sub(total, 1, #total - 1)
+	if DD.tableSize(DD.eventDirector.events) <= 0 then total = 'No events!' end
+	if not silent then print(total) end
+	return total
 end
 
 -- Get a list of the events a client is a participant of

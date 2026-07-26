@@ -49,9 +49,6 @@ DD.democracy = {
 		return true
 	end,
 	
-	buildOptionList = function ()
-	end,
-	
 	start = function (options, callback)
 		if DD.democracy.active then return false end
 		DD.democracy.active = true

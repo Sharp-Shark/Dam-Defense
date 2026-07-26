@@ -55,6 +55,7 @@ end
 RelationType = LuaUserData.CreateEnumTable('Barotrauma.RelatedItem+RelationType')
 LuaUserData.RegisterType('System.Collections.Generic.Dictionary`2[[Barotrauma.RelatedItem+RelationType],[System.Collections.Generic.List`1[[Barotrauma.RelatedItem]]]]')
 RelatedItem = LuaUserData.CreateStatic('Barotrauma.RelatedItem', true)
+DebugConsole = LuaUserData.CreateStatic('Barotrauma.DebugConsole', true)
 LuaUserData.MakeMethodAccessible(Descriptors["Barotrauma.WayPoint"], "set_IdCardTags")
 LuaUserData.MakeMethodAccessible(Descriptors["Barotrauma.Item"], "set_InventoryIconColor")
 LuaUserData.MakeMethodAccessible(Descriptors["Barotrauma.DamageModifier"], "set_DamageMultiplier")

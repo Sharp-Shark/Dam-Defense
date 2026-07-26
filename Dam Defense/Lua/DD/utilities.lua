@@ -71,14 +71,15 @@ end
 DD.sc = DD.specialChar
 
 -- https://github.com/evilfactory/LuaCsForBarotrauma/blob/master/Barotrauma/BarotraumaShared/SharedSource/Networking/NetworkMember.cs#L221
-DD.clientLogName = function (client)
-	DD.expectTypes('clientLogName', {client}, {'userdata'})
+DD.clientLogName = function (client, name)
+	DD.expectTypes('clientLogName', {client, name}, {'userdata', 'nil,string'})
+	local name = name or client.Name
 	
 	local text = DD.sc
 	if client.Karma < 40 then
 		text = text .. 'color:#ff9900;'
 	end
-	text = text .. 'metadata:' ..  client.AccountId.ToString() .. DD.sc .. client.Name .. DD.sc .. 'end' .. DD.sc
+	text = text .. 'metadata:' ..  client.AccountId.ToString() .. DD.sc .. name .. DD.sc .. 'end' .. DD.sc
 	return text
 end
 

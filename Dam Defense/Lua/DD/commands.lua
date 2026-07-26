@@ -1,12 +1,8 @@
 local registerCommand = function (name, help, onExecute, validArgs, isCheat)
 	local name = 'dd_' .. name
-	local func = onExecute
-	if CLIENT then
-		if Game.IsMultiplayer then
-			func = function () return end
-		else
-			func = function (args) onExecute(nil, nil, args) end
-		end
+	local func = function (args) onExecute(nil, nil, args) end
+	if CLIENT and Game.IsMultiplayer then
+		func = function () return end
 	end
 	Game.AddCommand(name, help, func, validArgs, isCheat)
 	if SERVER then
@@ -29,7 +25,7 @@ end
 -- Debug console dd_test
 local func = function (user, cursorScreenPosition, args)
 	local name = 'nil'
-	if client ~= nil then name = '"' .. client.Name .. '"' end
+	if user ~= nil then name = '"' .. user.Name .. '"' end
 	local position = 'nil'
 	if cursorScreenPosition ~= nil then position = '(' .. cursorScreenPosition.X .. ', ' .. cursorScreenPosition.Y .. ')' end
 	printPrivate(user, 'dd_test client:', name, ' position:', position, ' args:', DD.tablePrint(args, true))
@@ -145,15 +141,24 @@ registerCommand('listevents', 'Lists all active events.', func, nil, false)
 local func = function (user, cursorScreenPosition, args)
 	if CLIENT then printPrivate(user, 'Server-side only!') return end
 	
+	if args[1] == nil then
+		printPrivate(user, 'No event was specified.')
+		return
+	end
+	
 	local eventName = table.remove(args, 1)
-	local eventClass = DD[eventName]
+	local eventClass = DD.eventDirector.eventPoolMap[eventName]
+	if eventClass == nil then
+		printPrivate(user, 'There is no event called "' .. eventName .. '".')
+		return
+	end
 	
 	local convertFunctions = {}
 	convertFunctions.string = function (str)
 		return str
 	end
 	convertFunctions.stringList = function (str)
-		return DD.stringSplit(str, ',')
+		return DD.stringSplit(str, ';')
 	end
 	convertFunctions.number = function (str)
 		return tonumber(str)
@@ -167,13 +172,13 @@ local func = function (user, cursorScreenPosition, args)
 		return
 	end
 	convertFunctions.event = function (str)
-		return DD[str]
+		return DD.eventDirector.eventPoolMap[str]
 	end
 	convertFunctions.client = function (str)
 		return DD.findClient('Name', str)
 	end
 	convertFunctions.clientList = function (str)
-		local split = DD.stringSplit(str, ',')
+		local split = DD.stringSplit(str, ';')
 		local list = {}
 		for value in split do table.insert(list, convertFunctions.client(value)) end
 		return list
@@ -181,41 +186,97 @@ local func = function (user, cursorScreenPosition, args)
 	
 	local eventArgs = {}
 	for n = 1, #args do
-		local convertFunction = convertFunctions[eventClass.tbl.paramType[n]]
+		local paramType = eventClass.tbl.paramType[n]
+		local convertFunction = convertFunctions[paramType]
 		convertFunction = convertFunction or convertFunctions.string
-		table.insert(eventArgs, convertFunction(args[n]))
+		if paramType ~= 'clientList' then
+			local str = args[n]
+			table.insert(eventArgs, convertFunction(str))
+		else
+			local str = ''
+			for m = n, #args do
+				str = str .. args[m] .. ';'
+			end
+			str = string.sub(str, 1, #str - 1)
+			
+			table.insert(eventArgs, convertFunction(str))
+			break
+		end
+	end
+	
+	printPrivate(user, 'Trying to start event "' .. eventName .. '" with parameters: ' .. DD.tablePrint(eventArgs, true))
+	
+	if not Game.RoundStarted then
+		printPrivate(user, 'Cannot start an event if the round has not started.')
+		return
 	end
 	
 	local event = eventClass.new(unpack(eventArgs))
 	event.manuallyTriggered = true
-	event.start()
+	event.start(event)
 	
-	if event.isMainEvent then
+	if (not event.failed) and event.isMainEvent then
 		DD.eventDirector.mainEvent = event
 	end
 	
 	if event.failed then printPrivate(user, 'Event failed. This usually happens because the conditions necessary for it to occur were not met.') end
 end
 local validArgs = function ()
+	local args = DD.stringSplit(DebugConsole.textBox.text, ' ')
+	local eventName = args[2] or ''
+	local eventClass = DD.eventDirector.eventPoolMap[eventName]
+	if eventClass == nil then eventName = '' end
+	
+	local tbl = {}
+	
+	local clientNames = {}
+	for client in Client.ClientList do
+		table.insert(clientNames, client.Name)
+	end
+	
 	local eventNames = {}
-	for event in DD.eventDirector.eventPool do
-		for key, value in pairs(DD) do
-			if value == event then
-				table.insert(eventNames, key)
-			end
+	for key, event in pairs(DD.eventDirector.eventPoolMap) do
+		table.insert(eventNames, key)
+	end
+	
+	local argFunctions = {}
+	argFunctions.default = function (str)
+		table.insert(tbl, {'text'})
+	end
+	argFunctions.number = function (str)
+		table.insert(tbl, {0})
+	end
+	argFunctions.boolean = function (str)
+		table.insert(tbl, {'true', 'false'})
+	end
+	argFunctions.event = function (str)
+		table.insert(tbl, eventNames)
+	end
+	argFunctions.client = function (str)
+		table.insert(tbl, clientNames)
+	end
+	argFunctions.clientList = function (str)
+		for n = 1, #clientNames do
+			table.insert(tbl, clientNames)
 		end
 	end
-
-	-- 1st argument will be an eventName
-	local tbl = {eventNames}
-	-- other arguments will be valid arguments to events
-	local validEventArgs = {}
-	table.insert(validEventArgs, 'true')
-	table.insert(validEventArgs, 'false')
-	for client in Client.ClientList do table.insert(validEventArgs, client.Name) end
-	for eventName in eventNames do table.insert(validEventArgs, eventName) end
-	for n = 1, 8 do
-		table.insert(tbl, validEventArgs)
+	
+	table.insert(tbl, eventNames)
+	
+	if eventName == '' then
+		local validEventArgs = {}
+		table.insert(validEventArgs, 'true')
+		table.insert(validEventArgs, 'false')
+		for client in Client.ClientList do table.insert(validEventArgs, client.Name) end
+		for eventName in eventNames do table.insert(validEventArgs, eventName) end
+		for n = 1, 8 do
+			table.insert(tbl, validEventArgs)
+		end
+	else
+		for paramType in eventClass.tbl.paramType do
+			local argFunction = argFunctions[paramType] or argFunctions.default
+			argFunction()
+		end
 	end
 	
 	return tbl
@@ -627,11 +688,19 @@ registerCommand('bloodwhisper', 'dd_bloodwhisper [message]: Whisper a message to
 
 -- Debug console dd_whisper
 local func = function (user, cursorScreenPosition, args)
+	if args[1] == nil then
+		printPrivate(user, 'No client was specified.')
+		return
+	end
+	
 	local client = DD.findClient('Name', table.remove(args, 1))
 	if client == nil then
 		printPrivate(user, 'Could not find specified client.')
 		return
 	end
+	
+	local name = 'SERVER'
+	if user ~= nil then name = user.name end
 	
 	local text = ''
 	for arg in args do
@@ -640,7 +709,7 @@ local func = function (user, cursorScreenPosition, args)
 	text = string.sub(text, 1, #text - 1)
 	
 	printPrivate(user, DD.stringReplace('Whispered to {name}.', {name = client.Name}))
-	DD.messageClient(client, text, {preset = 'private', sender = 'ADMIN'})
+	DD.messageClient(client, text, {preset = 'private', sender = name})
 end
 if CLIENT and Game.IsMultiplayer then
 	func = function () return end
