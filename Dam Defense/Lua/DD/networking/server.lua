@@ -1,5 +1,46 @@
 if CLIENT then return end
 
+-- Networking utilities
+
+DD.syncItemVelocitiy = function (item, force, client)
+	if item.body == nil then return end
+	
+	local velocity = item.body.LinearVelocity
+	local force = force or Vector2()
+	
+	local message = Networking.Start("syncItemVelocitiy")
+	message.WriteUInt16(item.ID)
+	message.WriteSingle(velocity.x)
+	message.WriteSingle(velocity.y)
+	message.WriteSingle(force.x)
+	message.WriteSingle(force.y)
+	
+	if client ~= nil then
+		Networking.Send(message, client.Connection)
+	else
+		Networking.Send(message)
+	end
+end
+DD.syncCharacterVelocity = function (character, force, client)
+	local velocity = character.AnimController.Collider.LinearVelocity
+	local force = force or Vector2()
+	
+	local message = Networking.Start("syncCharacterVelocity")
+	message.WriteUInt16(character.ID)
+	message.WriteSingle(velocity.x)
+	message.WriteSingle(velocity.y)
+	message.WriteSingle(force.x)
+	message.WriteSingle(force.y)
+	
+	if client ~= nil then
+		Networking.Send(message, client.Connection)
+	else
+		Networking.Send(message)
+	end
+end
+
+-- Actual networking below
+
 DD.clientsWithLua = {}
 Networking.Receive("pingServer", function (message, client)
 	DD.clientsWithLua[client] = true
@@ -7,7 +48,7 @@ Networking.Receive("pingServer", function (message, client)
 	local message = Networking.Start("pingClient")
 	Networking.Send(message, client.Connection)
 end)
--- Ping reset
+-- Ping reset if server restarts
 local message = Networking.Start("pingReset")
 Networking.Send(message)
 

@@ -1236,6 +1236,7 @@
   </Item>
   
   <!-- genetic research -->
+  <Override>
   <Item name="Bonesaw" identifier="bonesaw" category="Medical,Equipment,Weapon" Tags="mediumitem,weapon,gunsmith,mountableweapon,sharptool" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True">
     <Deconstruct time="10">
       <Item identifier="steel" />
@@ -1276,6 +1277,7 @@
       <QualityStat stattype="StrikingPowerMultiplier" value="0.1" />
     </Quality>
   </Item>
+  </Override>
   
   <!-- two genmat can be crafted into unresearched genmat -->
   <!-- unresearched genmat can be deconstructed in a regular deconstructor -->

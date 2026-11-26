@@ -3,10 +3,11 @@ DD.eventBase = DD.class(nil, function (self)
 	self.seed = tostring(math.floor(math.random() * 10^8)) -- is also often used as a function's unique identifier
 end, {
 	paramType = {}, -- correct type for each parameter of the constructor function of this class
+	paramValues = {}, -- always correct text values for each paramater (used for command autocompletion, not actually checked for)
 	clientKeys = {}, -- keys of properties of this event that are a client or a client list (useful for finding what clients are participanting in an event)
 	public = true, -- determines if event will be listed in "/events" for all players
 	manuallyTriggered = false, -- if triggered manually by an admin using a command this will be true
-
+	
 	logClients = function (self, set)
 		local text = '{clientName} is a member of the "{eventName}" event ({seed}) under the key "{keyName}".'
 		for clientKey in self.clientKeys do

@@ -39,7 +39,7 @@ necrotic: can corpses spread the disease
 item: item obtained when blood sampler is used on an infected
 --]]
 DD.diseaseData = {
-	flu = {displayName = 'Flu', immune = 2, immuneVisibility = 2, immuneVisibleStrength = 50, spreadChance = 0.5},
+	flu = {displayName = 'Flu', immune = 2, immuneVisibility = 2, immuneVisibleStrength = 50, spreadChance = 0.2},
 	bacterial = {displayName = 'Bacterial', immune = 2, immuneVisibility = 1, immuneVisibleStrength = 50, spreadChance = 0.1, necrotic = true},
 	tb = {displayName = 'Tuberculosis', immune = 1, immuneVisibility = 1, immuneVisibleStrength = 50, spreadChance = 0.2, necrotic = true},
 	anthrax = {displayName = 'Anthrax', immune = 0, immuneVisibility = 2, immuneVisibleStrength = 50, spreadChance = 0.1, necrotic = true},
@@ -277,11 +277,18 @@ DD.thinkFunctions.afflictions = function ()
 							scaler = 200
 						end
 						character.Stun = math.max(stunAmount, character.Stun)
+						character.AnimController.Collider.ApplyForce(vector * scaler)
 						for limb in character.AnimController.Limbs do
 							limb.body.ApplyForce(vector * scaler)
 						end
 						DD.giveAfflictionCharacter(character, 'blastjumping_nofx', 999)
 						DD.giveAfflictionCharacter(character, 'prowlerleap', 10)
+						
+						local client = DD.findClientByCharacter(character)
+						if client ~= nil then
+							local body = character.AnimController.Collider
+							DD.syncCharacterVelocity(character, vector * scaler, client)
+						end
 					end
 				elseif (character.AnimController.OnGround or character.AnimController.IsClimbing) and (character.Stun <= 0) then
 					DD.giveAfflictionCharacter(character, 'prowlerleapcharge', 999)

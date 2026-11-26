@@ -81,9 +81,6 @@ DD.wikiData = {
 	arrestEvent = {
 		related = {'main', 'events', 'murderEvent', 'handcuffsItem'},
 	},
-	afflictionEvent = {
-		related = {'main', 'events', 'influenzainfectionAffliction', 'tbinfectionAffliction', 'anthraxinfectionAffliction'},
-	},
 	blackoutEvent = {
 		related = {'main', 'events'},
 	},
@@ -250,13 +247,13 @@ DD.wikiData = {
 		related = {'main', 'medicalSystem', 'bacterialsyringeItem', 'myxotoxinItem'},
 	},
 	influenzainfectionAffliction = {
-		related = {'main', 'medicalSystem', 'afflictionEvent', 'flusyringeItem', 'fluantidoteItem'},
+		related = {'main', 'medicalSystem', 'flusyringeItem', 'fluantidoteItem'},
 	},
 	tbinfectionAffliction = {
-		related = {'main', 'medicalSystem', 'afflictionEvent', 'tbsyringeItem', 'tbantidoteItem', 'myxotoxinItem'},
+		related = {'main', 'medicalSystem', 'tbsyringeItem', 'tbantidoteItem', 'myxotoxinItem'},
 	},
 	anthraxinfectionAffliction = {
-		related = {'main', 'medicalSystem', 'afflictionEvent', 'anthraxsyringeItem', 'anthraxantidoteItem', 'myxotoxinItem'},
+		related = {'main', 'medicalSystem', 'anthraxsyringeItem', 'anthraxantidoteItem', 'myxotoxinItem'},
 	},
 	-- misc
 	radiation = {

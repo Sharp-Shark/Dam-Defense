@@ -3287,8 +3287,8 @@
           <!-- should reach between 90-100 str (-5 strength change/s)-->
         </StatusEffect>
         <StatusEffect type="OnImpact" target="This" delay="0.5">
-          <Sound file="Content/Items/Weapons/TaserHit1.ogg" type="OnUse" range="500" selectionmode="Random" />
-          <Sound file="Content/Items/Weapons/TaserHit2.ogg" type="OnUse" range="500" />
+          <Sound file="Content/Items/Weapons/TaserHit1.ogg" type="OnImpact" range="500" selectionmode="Random" />
+          <Sound file="Content/Items/Weapons/TaserHit2.ogg" type="OnImpact" range="500" />
           <ParticleEmitter particle="ElectricShock" DistanceMin="5" DistanceMax="20" ParticleAmount="3" ScaleMin="0.07" ScaleMax="0.1" />
           <Remove />
         </StatusEffect>

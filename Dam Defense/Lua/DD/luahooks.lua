@@ -910,6 +910,11 @@ Hook.Add("DD.jumpergrenade.blastjump", "DD.jumpergrenade.blastjump", function(ef
 		end
 		DD.giveAfflictionCharacter(character, 'blastjumping', 999)
 	end
+	
+	local client = DD.findClientByCharacter(character)
+	if client ~= nil then
+		DD.syncCharacterVelocity(character, vector * scaler, client)
+	end
 end)
 Hook.Add("DD.merasmusblastjump.blastjump", "DD.merasmusblastjump.blastjump", function(effect, deltaTime, item, targets, worldPosition)
 	local normalizedDot = function (vector1, vector2)
@@ -939,6 +944,11 @@ Hook.Add("DD.merasmusblastjump.blastjump", "DD.merasmusblastjump.blastjump", fun
 			limb.body.ApplyForce(vector * scaler)
 		end
 		DD.giveAfflictionCharacter(character, 'blastjumping_nofx', 999)
+	end
+	
+	local client = DD.findClientByCharacter(character)
+	if client ~= nil then
+		DD.syncCharacterVelocity(character, vector * scaler, client)
 	end
 end)
 

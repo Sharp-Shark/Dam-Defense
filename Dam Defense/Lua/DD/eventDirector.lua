@@ -5,7 +5,6 @@ require 'DD/events/ghostRole'
 -- Load the files with the events
 require 'DD/events/airdrop'
 require 'DD/events/fish'
-require 'DD/events/affliction'
 require 'DD/events/blackout'
 require 'DD/events/arrest'
 require 'DD/events/murder'
@@ -50,8 +49,6 @@ DD.eventDirector.eventPool = {
 	DD.eventMurder,
 	DD.eventArrest,
 	DD.eventArrest1984,
-	DD.eventAfflictionFlu,
-	DD.eventAfflictionTB,
 	DD.eventBlackout,
 	DD.eventVIP,
 	DD.eventMERCS,

@@ -243,6 +243,9 @@ local validArgs = function ()
 	argFunctions.default = function (str)
 		table.insert(tbl, {'text'})
 	end
+	argFunctions.option = function (str)
+		table.insert(tbl, {})
+	end
 	argFunctions.number = function (str)
 		table.insert(tbl, {0})
 	end
@@ -273,9 +276,12 @@ local validArgs = function ()
 			table.insert(tbl, validEventArgs)
 		end
 	else
-		for paramType in eventClass.tbl.paramType do
+		for key, paramType in pairs(eventClass.tbl.paramType) do
 			local argFunction = argFunctions[paramType] or argFunctions.default
 			argFunction()
+			for value in (eventClass.tbl.paramValues[key] or {}) do
+				table.insert(tbl[#tbl], 1, value)
+			end
 		end
 	end
 	

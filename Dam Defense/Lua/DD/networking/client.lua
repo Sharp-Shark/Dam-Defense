@@ -25,6 +25,38 @@ Networking.Receive("syncEntityAttached", function (message, client)
 	entity.GetComponentString('Holdable').AttachToWall()
 end)
 
+Networking.Receive("syncItemVelocitiy", function (message, client)
+	local id = message.ReadUInt16()
+	local velX = message.ReadSingle()
+	local velY = message.ReadSingle()
+	local forceX = message.ReadSingle()
+	local forceY = message.ReadSingle()
+	
+	local item = Entity.FindEntityByID(id)
+	if item == nil or item.body == nil then return end
+	
+	item.body.LinearVelocity = Vector2(velX, velY)
+	item.body.ApplyForce(Vector2(forceX, forceY))
+end)
+
+Networking.Receive("syncCharacterVelocity", function (message, client)
+	local id = message.ReadUInt16()
+	local velX = message.ReadSingle()
+	local velY = message.ReadSingle()
+	local forceX = message.ReadSingle()
+	local forceY = message.ReadSingle()
+	
+	local character = Entity.FindEntityByID(id)
+	if character == nil then return end
+	
+	character.AnimController.Collider.LinearVelocity = Vector2(velX, velY)
+	character.AnimController.Collider.ApplyForce(Vector2(forceX, forceY))
+	for limb in character.AnimController.Limbs do
+		limb.body.LinearVelocity = Vector2(velX, velY)
+		limb.body.ApplyForce(Vector2(forceX, forceY))
+	end
+end)
+
 Networking.Receive("updateGUICharacterRole", function (message, client)
 	DD.gui.characterRole = json.parse(message.ReadString())
 end)

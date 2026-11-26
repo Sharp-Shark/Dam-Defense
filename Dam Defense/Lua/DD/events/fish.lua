@@ -1,5 +1,12 @@
+local fishIdentifiers = {'crawler_hatchling', 'mudraptor_hatchling', 'tigerthresher_hatchling', 'husk', 'spitroach_hatchling'}
+
 -- Spawn fish
-DD.eventFish = DD.class(DD.eventBase, nil, {
+DD.eventFish = DD.class(DD.eventBase, function (self, fishType)
+	self.fishType = fishType
+end, {
+	paramType = {'option'},
+	paramValues = {fishIdentifiers},
+	
 	name = 'fish',
 	isMainEvent = false,
 	cooldown = 60 * 2,
@@ -11,7 +18,7 @@ DD.eventFish = DD.class(DD.eventBase, nil, {
 	
 	locationTags = {'dd_dambasin', 'dd_wetsewer'},
 	locationNames = {dd_dambasin = "inside of the dam's basin", dd_wetsewer = 'deep in the underwater section of the sewers'},
-	fishIdentifiers = {'crawler_hatchling', 'mudraptor_hatchling', 'tigerthresher_hatchling', 'husk', 'spitroach_hatchling'},
+	fishIdentifiers = fishIdentifiers,
 	fishNames = {
 		crawler_hatchling = TextManager.Get('character.crawler'),
 		mudraptor_hatchling = TextManager.Get('character.mudraptor'),
@@ -34,8 +41,9 @@ DD.eventFish = DD.class(DD.eventBase, nil, {
 		local locationNames = self.locationNames
 		-- Fish
 		local fishTypes = self.fishIdentifiers
-		local fishType = fishTypes[math.random(#fishTypes)]
+		local fishType = self.fishType or fishTypes[math.random(#fishTypes)]
 		local fishNames = self.fishNames
+		local fishName = string.lower(tostring(fishNames[fishType] or fishType))
 		local fishCount = math.max(1, math.random(self.minAmount, self.maxAmount))
 	
 		-- Spawn [fishCount] of species [fishType] at any location marker with the tag [locationTag]
@@ -50,7 +58,7 @@ DD.eventFish = DD.class(DD.eventBase, nil, {
 		
 		-- Warn fish have been spawned
 		if not self.silent then
-			DD.messageAllClients(DD.stringLocalize(self.messageKey, {fishCount = fishCount, fishName = string.lower(tostring(fishNames[fishType])), locationName = locationName}), {preset = 'badinfo'})
+			DD.messageAllClients(DD.stringLocalize(self.messageKey, {fishCount = fishCount, fishName = fishName, locationName = locationName}), {preset = 'badinfo'})
 			for client in Client.ClientList do
 				if client.Character ~= nil then DD.giveAfflictionCharacter(client.Character, 'notificationfx', 999) end
 			end
